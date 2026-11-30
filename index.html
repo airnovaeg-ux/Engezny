@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة أنجزني التعليمية</title>
-  <link rel="icon" type="image/jpeg" href="./WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg" />
+  <link id="site-favicon" rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -372,12 +372,16 @@
       subtitle: 'للتواصل المباشر مع مطوري منصة أنجزني أو لحجز الباقات المخفضة'
     };
 
-    /* شعار منصة أنجزني المرفوع على GitHub (يدعم .jpeg و .jpg ومسار GitHub المباشر تلقائياً) */
+    /* إعدادات الشعار التلقائي من مستودع GitHub (يدعم logo.jpg أو اسم صورة واتساب تلقائياً) */
+    const GITHUB_REPO = 'airnovaeg-ux/Engezny';
     const LOGO_CANDIDATES = [
+      './logo.png',
+      './logo.jpg',
+      './logo.jpeg',
       './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
       './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg',
-      'https://raw.githubusercontent.com/airnovaeg-ux/Engezny/main/WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
-      'https://raw.githubusercontent.com/airnovaeg-ux/Engezny/main/WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg'
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpeg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpg'
     ];
 
     const DUA_START_STUDY = 'اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.';
@@ -722,24 +726,58 @@
       document.getElementById('modal-overlay').classList.add('hidden');
     }
 
-    function renderLogoSlots() {
+    function applyVerifiedLogo(url) {
+      if (!url) return;
       document.querySelectorAll('.logo-slot').forEach(slot => {
         slot.textContent = '';
         const img = document.createElement('img');
-        let attempt = 0;
+        img.src = url;
         img.alt = 'شعار منصة أنجزني';
         img.className = 'w-full h-full object-cover';
-        img.addEventListener('error', () => {
-          attempt += 1;
-          if (attempt < LOGO_CANDIDATES.length) {
-            img.src = LOGO_CANDIDATES[attempt];
-          } else {
-            slot.textContent = 'أ';
-          }
-        });
-        img.src = LOGO_CANDIDATES[0];
         slot.appendChild(img);
       });
+      const fav = document.getElementById('site-favicon');
+      if (fav) fav.href = url;
+    }
+
+    function probeImage(url) {
+      return new Promise(resolve => {
+        const testImg = new Image();
+        testImg.onload = () => resolve(url);
+        testImg.onerror = () => resolve(null);
+        testImg.src = url;
+      });
+    }
+
+    async function renderLogoSlots() {
+      // 1. Try auto-discovering exact image filename from GitHub repo first (handles spaces & hidden characters)
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/`);
+        if (res.ok) {
+          const files = await res.json();
+          if (Array.isArray(files)) {
+            const imgFile = files.find(f => f && f.type === 'file' && /\.(png|jpe?g|webp|svg)$/i.test(f.name));
+            if (imgFile && imgFile.download_url) {
+              const verified = await probeImage(imgFile.download_url);
+              if (verified) {
+                applyVerifiedLogo(verified);
+                return;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        /* Fallback to local relative candidates below */
+      }
+
+      // 2. Fallback to relative filenames in the same folder
+      for (const candidate of LOGO_CANDIDATES) {
+        const ok = await probeImage(candidate);
+        if (ok) {
+          applyVerifiedLogo(ok);
+          return;
+        }
+      }
     }
 
     function copyTextSafe(text) {
@@ -1117,7 +1155,7 @@
             <div class="bg-surface dark:bg-night-card border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} rounded-2xl p-5 shadow-sm">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-xs font-bold text-slate-500">سؤال ${idx + 1} من ${exam.questions.length}</span>
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'}">${isCorrect ? 'إجابة صحيحة' : 'إجابة خاطئة'}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'}">${isCorrect ? 'إجابة صحيحة' : (userAns === undefined ? 'لم يتم الحل' : 'إجابة خاطئة')}</span>
               </div>
               <p class="font-bold text-slate-900 dark:text-white mb-3">${q.q}</p>
               <div class="space-y-2 mb-3">${optsHtml}</div>
