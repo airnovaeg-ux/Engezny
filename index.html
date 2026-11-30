@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة أنجزني التعليمية</title>
+  <link rel="icon" type="image/jpeg" href="./WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -143,7 +144,7 @@
   </div>
 
   <!-- Right-Side Slide-Over Drawer Menu (3-line Hamburger Menu) -->
-  <div id="drawer-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-xs">
+  <div id="drawer-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-sm">
     <aside class="fixed top-0 right-0 h-full w-72 sm:w-80 bg-surface dark:bg-night-card border-l border-slate-200 dark:border-night-border shadow-2xl flex flex-col justify-between p-5 overflow-y-auto fade-in">
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-night-border">
@@ -200,7 +201,7 @@
       <div class="lg:col-span-5 hero-calm p-7 sm:p-9 text-white flex flex-col justify-between">
         <div>
           <div class="inline-flex items-center gap-3 mb-7">
-            <div class="logo-slot w-13 h-13 w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center font-display font-black text-2xl text-white overflow-hidden">أ</div>
+            <div class="logo-slot w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center font-display font-black text-2xl text-white overflow-hidden">أ</div>
             <div>
               <h1 class="text-2xl font-black tracking-tight leading-none">منصة أنجزني</h1>
               <span class="text-xs text-teal-100/90">ألوان هادئة ومريحة للمذاكرة الطويلة</span>
@@ -328,15 +329,15 @@
           <p class="text-xs sm:text-sm text-teal-100/90 mt-1">اضغط على الـ 3 شرط على اليمين فوق للتنقل بين المواد والامتحانات والملخصات وتقديراتك.</p>
         </div>
         <div class="flex items-center gap-2.5">
-          <div class="bg-white/12 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
             <span id="banner-exams-count" class="block text-xl font-display font-black leading-none">0</span>
             <span class="text-[11px] text-teal-100">امتحان محلول</span>
           </div>
-          <div class="bg-white/12 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
             <span id="banner-avg-score" class="block text-xl font-display font-black leading-none">0%</span>
             <span class="text-[11px] text-teal-100">متوسطك</span>
           </div>
-          <div class="bg-white/12 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[78px]">
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[78px]">
             <span class="block text-xl font-display font-black leading-none">8</span>
             <span class="text-[11px] text-teal-100">مواد</span>
           </div>
@@ -371,10 +372,12 @@
       subtitle: 'للتواصل المباشر مع مطوري منصة أنجزني أو لحجز الباقات المخفضة'
     };
 
-    /* شعار منصة أنجزني المرفوع على GitHub (يدعم امتداد .jpeg و .jpg تلقائياً) */
+    /* شعار منصة أنجزني المرفوع على GitHub (يدعم .jpeg و .jpg ومسار GitHub المباشر تلقائياً) */
     const LOGO_CANDIDATES = [
-      encodeURI('WhatsApp Image 2026-11-30 at 4.35.14 PM.jpeg'),
-      encodeURI('WhatsApp Image 2026-11-30 at 4.35.14 PM.jpg')
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg',
+      'https://raw.githubusercontent.com/airnovaeg-ux/Engezny/main/WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
+      'https://raw.githubusercontent.com/airnovaeg-ux/Engezny/main/WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg'
     ];
 
     const DUA_START_STUDY = 'اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.';
@@ -829,7 +832,8 @@
       e.preventDefault();
       const name = document.getElementById('auth-name').value.trim();
       const level = document.getElementById('auth-level').value;
-      const phone = document.getElementById('auth-phone').value.replace(/\s+/g, '');
+      const rawPhone = document.getElementById('auth-phone').value.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      const phone = rawPhone.replace(/[\s\-+()]/g, '');
       const errEl = document.getElementById('auth-error');
       const users = SafeStorage.get('angezny_phone_users', {});
 
@@ -921,7 +925,6 @@
     function renderShell() {
       const authView = document.getElementById('auth-view');
       const appView = document.getElementById('app-view');
-      renderLogoSlots();
 
       if (!state.user) {
         authView.classList.remove('hidden');
@@ -1523,7 +1526,7 @@
             const fb = getScoreFeedbackMessage(r.pct);
             return `
               <tr class="border-b border-slate-200/80 dark:border-night-border last:border-0">
-                <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">${r.examTitle}</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">${r.examTitle}${r.modeLabel ? `<span class="block text-[11px] font-semibold text-slate-500 mt-0.5">${r.modeLabel}</span>` : ''}</td>
                 <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${sub.badge}">${sub.name}</span></td>
                 <td class="py-3.5 px-4 font-extrabold whitespace-nowrap">${r.score} / ${r.total}</td>
                 <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${fb.cls}">${r.pct}% • ${fb.badge}</span></td>
@@ -1763,6 +1766,8 @@
     });
 
     applyTheme();
+    setAuthMode(state.authMode);
+    renderLogoSlots();
     renderShell();
     openSalawatPopup();
   </script>
