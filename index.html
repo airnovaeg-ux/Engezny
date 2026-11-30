@@ -1,731 +1,1923 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>منصة أنجزني التعليمية</title>
-<link id="site-favicon" rel="icon" href="data:," />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script src="[suspicious link removed]"></script>
-<script>
-tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: {
-display: ['Cairo', 'sans-serif'],
-serifAr: ['Amiri', 'serif'],
-sans: ['IBM Plex Sans Arabic', 'sans-serif'],
-},
-colors: {
-paper: '#F4F6F3',
-surface: '#FCFDFB',
-ink: '#1E293B',
-calm: {
-50: '#EEF5F5',
-100: '#D5E7E7',
-600: '#276E73',
-700: '#1F5F63',
-800: '#184A4D',
-900: '#12383A',
-},
-sage: {
-50: '#EFF6F1',
-100: '#D9EBDF',
-600: '#3E7C59',
-700: '#316548',
-},
-night: {
-bg: '#121619',
-card: '#1A2024',
-soft: '#222A30',
-border: '#2B353C',
-}
-}
-}
-}
-};
-</script>
-<style>
-body {
-font-family: 'IBM Plex Sans Arabic', sans-serif;
-}
-h1, h2, h3, .font-display {
-font-family: 'Cairo', sans-serif;
-}
-.font-salawat {
-font-family: 'Amiri', serif;
-}
-.hero-calm {
-background: linear-gradient(135deg, #184A4D 0%, #1F5F63 58%, #316548 100%);
-}
-.dark .hero-calm {
-background: linear-gradient(135deg, #133538 0%, #1A474A 58%, #214635 100%);
-}
-.dua-gradient {
-background: linear-gradient(135deg, #1D4E46 0%, #2C6E58 100%);
-}
-.drawer-item-active {
-background-color: #1F5F63;
-color: #ffffff;
-}
-.dark .drawer-item-active {
-background-color: #276E73;
-color: #ffffff;
-}
-.fade-in {
-animation: fadeIn 0.22s ease-out;
-}
-@keyframes fadeIn {
-from { opacity: 0; transform: translateY(5px); }
-to { opacity: 1; transform: translateY(0); }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة أنجزني التعليمية</title>
+  <link id="site-favicon" rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cairo', 'sans-serif'],
+            serifAr: ['Amiri', 'serif'],
+            sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F4F6F3',
+            surface: '#FCFDFB',
+            ink: '#1E293B',
+            calm: {
+              50: '#EEF5F5',
+              100: '#D5E7E7',
+              600: '#276E73',
+              700: '#1F5F63',
+              800: '#184A4D',
+              900: '#12383A',
+            },
+            sage: {
+              50: '#EFF6F1',
+              100: '#D9EBDF',
+              600: '#3E7C59',
+              700: '#316548',
+            },
+            night: {
+              bg: '#121619',
+              card: '#1A2024',
+              soft: '#222A30',
+              border: '#2B353C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Cairo', sans-serif;
+    }
+    .font-salawat {
+      font-family: 'Amiri', serif;
+    }
+    .hero-calm {
+      background: linear-gradient(135deg, #184A4D 0%, #1F5F63 58%, #316548 100%);
+    }
+    .dark .hero-calm {
+      background: linear-gradient(135deg, #133538 0%, #1A474A 58%, #214635 100%);
+    }
+    .dua-gradient {
+      background: linear-gradient(135deg, #1D4E46 0%, #2C6E58 100%);
+    }
+    .drawer-item-active {
+      background-color: #1F5F63;
+      color: #ffffff;
+    }
+    .dark .drawer-item-active {
+      background-color: #276E73;
+      color: #ffffff;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body class="bg-paper text-ink dark:bg-night-bg dark:text-slate-100 min-h-screen transition-colors duration-200">
-​<!-- Toast Container (Top-left for instant non-intrusive feedback) -->
-<div id="toast-container" class="fixed top-20 left-5 z-50 flex flex-col gap-2 max-w-xs"></div>
-​<!-- Salawat Welcome Popup (Appears on every visit) -->
-<div id="salawat-overlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="relative w-full max-w-md rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border shadow-2xl fade-in">
-<div class="dua-gradient px-6 pt-7 pb-6 text-center text-white">
-<div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center">
-<svg class="w-8 h-8 text-amber-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M12 2l2.35 5.65L20 10l-5.65 2.35L12 18l-2.35-5.65L4 10l5.65-2.35L12 2zm6.5 13l1.1 2.4L22 18.5l-2.4 1.1L18.5 22l-1.1-2.4L15 18.5l2.4-1.1L18.5 15z"/>
-</svg>
-</div>
-<p class="text-xs font-bold text-emerald-100 mb-1">مرحباً بك في منصة أنجزني</p>
-<h2 class="font-salawat text-3xl sm:text-4xl font-bold leading-snug text-white">صلِّ على النبي ﷺ</h2>
-</div>
-<div class="px-6 py-6 text-center">
-<p class="font-salawat text-xl text-slate-800 dark:text-slate-100 leading-relaxed mb-2">
-اللهم صلِّ وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
-</p>
-<p class="text-xs text-slate-500 dark:text-slate-400 mb-6">
-ابدأ مذاكرتك بالصلاة على الحبيب المصطفى ﷺ، ربنا يوفقك ويفتح عليك.
-</p>
-<button id="salawat-close-btn" type="button" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-sm transition">
-عليه أفضل الصلاة والسلام
-</button>
-</div>
-</div>
-</div>
-​<!-- Study Dua Modal (Start & End of Studying) -->
-<div id="dua-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-<div class="w-full max-w-md rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border shadow-2xl fade-in">
-<div class="hero-calm px-6 py-6 text-center text-white">
-<span id="dua-badge" class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">دعاء المذاكرة</span>
-<h3 id="dua-title" class="font-salawat text-2xl sm:text-3xl font-bold">دعاء قبل المذاكرة</h3>
-</div>
-<div class="p-6 text-center">
-<p id="dua-text" class="font-salawat text-xl leading-loose text-slate-800 dark:text-slate-100 mb-6"></p>
-<button id="dua-close-btn" type="button" class="w-full py-3 rounded-2xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm transition">آمين يا رب العالمين</button>
-</div>
-</div>
-</div>
-​<!-- General Modal Container -->
-<div id="modal-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-<div id="modal-box" class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl max-w-xl w-full p-6 shadow-2xl fade-in">
-<div class="flex items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-night-border">
-<h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
-<button id="modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft" aria-label="إغلاق">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-</button>
-</div>
-<div id="modal-body" class="mt-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300 max-h-[65vh] overflow-y-auto"></div>
-<div id="modal-actions" class="mt-6 flex items-center justify-end gap-3"></div>
-</div>
-</div>
-​<!-- Right-Side Slide-Over Drawer Menu (3-line Hamburger Menu) -->
-<div id="drawer-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-sm">
-<aside class="fixed top-0 right-0 h-full w-72 sm:w-80 bg-surface dark:bg-night-card border-l border-slate-200 dark:border-night-border shadow-2xl flex flex-col justify-between p-5 overflow-y-auto fade-in">
-<div>
-<div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-night-border">
-<div class="flex items-center gap-2.5">
-<div class="logo-slot w-10 h-10 rounded-xl hero-calm text-white flex items-center justify-center font-display font-black text-lg overflow-hidden">أ</div>
-<div>
-<span class="font-display font-black text-base text-slate-900 dark:text-white block leading-none">منصة أنجزني</span>
-<span id="drawer-user-meta" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
-</div>
-</div>
-<button id="drawer-close-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft" aria-label="إغلاق القائمة">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-</button>
-</div>
-​<p class="text-[11px] font-bold text-slate-400 px-3 mb-2">أقسام المنصة</p>
-<nav class="space-y-1.5" aria-label="القائمة الجانبية">
-<button data-tab="exams" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-<span>المواد والامتحانات</span>
-</button>
-<button data-tab="summaries" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-<span>الملخصات الدراسية</span>
-</button>
-<button data-tab="books" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-<span>الكتب الدراسية</span>
-</button>
-<button data-tab="grades" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-<span>تقديراتك</span>
-</button>
-<button data-tab="developer" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-<span>المطور</span>
-</button>
-</nav>
-​</div>
-​<div class="pt-4 border-t border-slate-200 dark:border-night-border">
-<button id="drawer-logout-btn" type="button" class="w-full py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-bold transition">
-تسجيل الخروج
-</button>
-</div>
-</aside>
-</div>
-​<!-- AUTH VIEW (Phone + Name + Level — No Gmail) -->
-<main id="auth-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
-<div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200/90 dark:border-night-border shadow-xl">
-<!-- Brand Panel -->
-<div class="lg:col-span-5 hero-calm p-7 sm:p-9 text-white flex flex-col justify-between">
-<div>
-<div class="inline-flex items-center gap-3 mb-7">
-<div class="logo-slot w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center font-display font-black text-2xl text-white overflow-hidden">أ</div>
-<div>
-<h1 class="text-2xl font-black tracking-tight leading-none">منصة أنجزني</h1>
-<span class="text-xs text-teal-100/90">ألوان هادئة ومريحة للمذاكرة الطويلة</span>
-</div>
-</div>
-<p class="text-sm text-teal-50/90 leading-relaxed mb-6">
-سجّل برقم تليفونك واسمك ومستواك الدراسي، وابدأ مذاكرة المواد الـ 8 بسهولة: امتحانات مقسمة بالفصول، ملخصات منظمة مع أدعية المذاكرة، وسجل "تقديراتك".
-</p>
-<div class="space-y-2.5 text-xs font-semibold text-white/95">
-<div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
-<span class="w-2 h-2 rounded-full bg-amber-200 shrink-0"></span>
-<span>امتحانات مقسمة لكل فصل بنتيجة فورية</span>
-</div>
-<div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
-<span class="w-2 h-2 rounded-full bg-emerald-200 shrink-0"></span>
-<span>ملخصات وكتب قابلة للتحميل والتصوير بحرية</span>
-</div>
-<div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
-<span class="w-2 h-2 rounded-full bg-sky-200 shrink-0"></span>
-<span>دعاء قبل المذاكرة ودعاء بعد الانتهاء</span>
-</div>
-</div>
-</div>
-<div class="mt-8 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-teal-100/90">
-<span>متاحة للتحميل ولقطات الشاشة بحرية</span>
-<button id="auth-salawat-btn" type="button" class="underline hover:text-amber-200 font-bold">صلِّ على النبي ﷺ</button>
-</div>
-</div>
-​<!-- Form Panel -->
-<div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-<div class="flex items-center justify-between mb-6">
-<div>
-<h2 class="text-xl font-extrabold text-slate-900 dark:text-white">تسجيل الدخول برقم التليفون</h2>
-<p class="text-xs text-slate-500 dark:text-slate-400">بدون جيميل — فقط الاسم ورقم التليفون والمستوى</p>
-</div>
-<button id="auth-theme-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-night-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-night-soft transition" aria-label="تبديل الوضع الليلي">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-</button>
-</div>
-​<div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-night-soft rounded-2xl mb-5">
-<button id="mode-register-btn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-surface dark:bg-night-card text-calm-700 dark:text-teal-300 shadow-sm transition">تسجيل طالب جديد</button>
-<button id="mode-login-btn" type="button" class="py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 transition">لدي حساب بالفعل</button>
-</div>
-​<form id="auth-form" class="space-y-4">
-<div id="register-fields" class="space-y-4">
-<div>
-<label for="auth-name" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">اسم الطالب</label>
-<input id="auth-name" type="text" placeholder="اكتب اسمك ثلاثي أو ثنائي" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600" />
-</div>
-<div>
-<label for="auth-level" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">المستوى الدراسي</label>
-<select id="auth-level" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600">
-<option value="المستوى الأول">المستوى الأول</option>
-<option value="المستوى الثاني">المستوى الثاني</option>
-<option value="المستوى الثالث">المستوى الثالث</option>
-<option value="المستوى الرابع">المستوى الرابع</option>
-</select>
-</div>
-</div>
-​<div>
-<label for="auth-phone" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">رقم التليفون</label>
-<input id="auth-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600" />
-</div>
-​<p id="auth-error" class="hidden text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
-​<button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm shadow-sm transition">دخول للمنصة</button>
-</form>
-​<div class="relative my-5 text-center">
-<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200 dark:border-night-border"></div></div>
-<span class="relative px-3 bg-surface dark:bg-night-card text-xs text-slate-400">أو جرّب المنصة فوراً</span>
-</div>
-​<button id="demo-login-btn" type="button" class="w-full py-2.5 rounded-xl border border-sage-600 text-sage-700 dark:text-emerald-300 hover:bg-sage-50 dark:hover:bg-night-soft font-display font-bold text-sm transition">
-دخول سريع للتجربة (طالب — المستوى الأول)
-</button>
-</div>
-</div>
-</main>
-​<!-- APP VIEW -->
-<div id="app-view" class="hidden min-h-screen flex flex-col">
-<!-- Eye-Comfort Top Header with Right-Side 3-Line Menu Button -->
-<header class="sticky top-0 z-30 bg-surface/95 dark:bg-night-card/95 backdrop-blur-md border-b border-slate-200/80 dark:border-night-border">
-<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-<!-- Right side: 3-line Hamburger Menu + Logo -->
-<div class="flex items-center gap-3">
-<button id="menu-open-btn" type="button" class="p-2.5 rounded-xl bg-calm-50 dark:bg-night-soft border border-calm-100 dark:border-night-border text-calm-800 dark:text-teal-300 hover:bg-calm-100 dark:hover:bg-slate-800 transition" aria-label="فتح قائمة الخانات">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-</svg>
-</button>
-​<div class="flex items-center gap-2.5 text-right">
-<div class="logo-slot w-10 h-10 rounded-xl hero-calm text-white flex items-center justify-center font-display font-black text-lg overflow-hidden shadow-sm">أ</div>
-<div>
-<span class="font-display font-black text-lg text-slate-900 dark:text-white block leading-none">أنجزني</span>
-<span id="header-current-section" class="text-[11px] font-semibold text-calm-700 dark:text-teal-400">المواد والامتحانات</span>
-</div>
-</div>
-</div>
-​<!-- Left side: Student Badge + Day/Night + Logout -->
-<div class="flex items-center gap-2">
-<span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-calm-50 dark:bg-night-soft border border-calm-100 dark:border-night-border text-xs font-bold text-calm-800 dark:text-teal-200"></span>
-<button id="app-theme-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-night-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-night-soft transition" aria-label="تبديل الوضع الليلي">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-</button>
-<button id="logout-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-night-border text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30 dark:hover:text-rose-400 transition">خروج</button>
-</div>
-</div>
-</header>
-​<!-- Calm Student Banner -->
-<section id="student-banner" class="max-w-6xl w-full mx-auto px-4 pt-6">
-<div class="hero-calm rounded-3xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-<div>
-<p class="text-xs font-semibold text-amber-200 mb-1">اللهم صلِّ وسلم على سيدنا محمد ﷺ</p>
-<h2 id="banner-greeting" class="text-xl sm:text-2xl font-black leading-snug">أهلاً بك في منصة أنجزني</h2>
-<p class="text-xs sm:text-sm text-teal-100/90 mt-1">اضغط على الـ 3 شرط على اليمين فوق للتنقل بين المواد والامتحانات والملخصات وتقديراتك.</p>
-</div>
-<div class="flex items-center gap-2.5">
-<div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
-<span id="banner-exams-count" class="block text-xl font-display font-black leading-none">0</span>
-<span class="text-[11px] text-teal-100">امتحان محلول</span>
-</div>
-<div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
-<span id="banner-avg-score" class="block text-xl font-display font-black leading-none">0%</span>
-<span class="text-[11px] text-teal-100">متوسطك</span>
-</div>
-<div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[78px]">
-<span class="block text-xl font-display font-black leading-none">8</span>
-<span class="text-[11px] text-teal-100">مواد</span>
-</div>
-</div>
-</div>
-</section>
-​<!-- Main Dynamic Content -->
-<main id="tab-content" class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 fade-in"></main>
-​<!-- Footer -->
-<footer class="border-t border-slate-200/80 dark:border-night-border py-5 px-4 bg-surface/70 dark:bg-night-card/60">
-<div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-<span>منصة أنجزني التعليمية • تطوير: <strong class="text-slate-700 dark:text-slate-200">Eng: أحمد أبو الفضل & إبراهيم أبو الفضل</strong></span>
-<div class="flex items-center gap-4">
-<button id="footer-salawat-btn" type="button" class="text-sage-700 dark:text-emerald-400 font-bold hover:underline">صلِّ على النبي ﷺ</button>
-<button id="footer-dev-btn" type="button" class="text-calm-700 dark:text-teal-400 font-bold hover:underline">المطور</button>
-</div>
-</div>
-</footer>
-</div>
-​<script src="./books.js?v=5"></script>
-<script src="./summaries.js?v=5"></script>
-<script src="./exams.js?v=5"></script>
-<script>
-/* ============================================================
-1. إعدادات المطور والشعار والأدعية والرسائل التحفيزية
-============================================================ */
-const DEVELOPER_INFO = {
-names: ['Eng: أحمد أبو الفضل', 'إبراهيم أبو الفضل'],
-whatsappDisplay: '01098860178',
-whatsappIntl: '201098860178',
-promoText: 'لو حابب تعمل باقة اتصالات أو فودافون أو وي بسعر رخيص',
-subtitle: 'للتواصل المباشر مع مطوري منصة أنجزني أو لحجز الباقات المخفضة'
-};
-​/* إعدادات الشعار التلقائي من مستودع GitHub (يدعم logo.jpg أو اسم صورة واتساب تلقائياً) */
-const GITHUB_REPO = 'airnovaeg-ux/Engezny';
-const LOGO_CANDIDATES = [
-'./logo.png',
-'./logo.jpg',
-'./logo.jpeg',
-'./WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
-'./WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg',
-'./WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpeg',
-'./WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpg'
+
+  <!-- Toast Container (Top-left for instant non-intrusive feedback) -->
+  <div id="toast-container" class="fixed top-20 left-5 z-50 flex flex-col gap-2 max-w-xs"></div>
+
+  <!-- Salawat Welcome Popup (Appears on every visit) -->
+  <div id="salawat-overlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border shadow-2xl fade-in">
+      <div class="dua-gradient px-6 pt-7 pb-6 text-center text-white">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center">
+          <svg class="w-8 h-8 text-amber-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l2.35 5.65L20 10l-5.65 2.35L12 18l-2.35-5.65L4 10l5.65-2.35L12 2zm6.5 13l1.1 2.4L22 18.5l-2.4 1.1L18.5 22l-1.1-2.4L15 18.5l2.4-1.1L18.5 15z"/>
+          </svg>
+        </div>
+        <p class="text-xs font-bold text-emerald-100 mb-1">مرحباً بك في منصة أنجزني</p>
+        <h2 class="font-salawat text-3xl sm:text-4xl font-bold leading-snug text-white">صلِّ على النبي ﷺ</h2>
+      </div>
+      <div class="px-6 py-6 text-center">
+        <p class="font-salawat text-xl text-slate-800 dark:text-slate-100 leading-relaxed mb-2">
+          اللهم صلِّ وسلم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">
+          ابدأ مذاكرتك بالصلاة على الحبيب المصطفى ﷺ، ربنا يوفقك ويفتح عليك.
+        </p>
+        <button id="salawat-close-btn" type="button" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-sm transition">
+          عليه أفضل الصلاة والسلام
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Dua Modal (Start & End of Studying) -->
+  <div id="dua-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border shadow-2xl fade-in">
+      <div class="hero-calm px-6 py-6 text-center text-white">
+        <span id="dua-badge" class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">دعاء المذاكرة</span>
+        <h3 id="dua-title" class="font-salawat text-2xl sm:text-3xl font-bold">دعاء قبل المذاكرة</h3>
+      </div>
+      <div class="p-6 text-center">
+        <p id="dua-text" class="font-salawat text-xl leading-loose text-slate-800 dark:text-slate-100 mb-6"></p>
+        <button id="dua-close-btn" type="button" class="w-full py-3 rounded-2xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm transition">آمين يا رب العالمين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Modal Container -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-box" class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl max-w-xl w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-night-border">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white"></h3>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="mt-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300 max-h-[65vh] overflow-y-auto"></div>
+      <div id="modal-actions" class="mt-6 flex items-center justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Right-Side Slide-Over Drawer Menu (3-line Hamburger Menu) -->
+  <div id="drawer-overlay" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-sm">
+    <aside class="fixed top-0 right-0 h-full w-72 sm:w-80 bg-surface dark:bg-night-card border-l border-slate-200 dark:border-night-border shadow-2xl flex flex-col justify-between p-5 overflow-y-auto fade-in">
+      <div>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-night-border">
+          <div class="flex items-center gap-2.5">
+            <div class="logo-slot w-10 h-10 rounded-xl hero-calm text-white flex items-center justify-center font-display font-black text-lg overflow-hidden">أ</div>
+            <div>
+              <span class="font-display font-black text-base text-slate-900 dark:text-white block leading-none">منصة أنجزني</span>
+              <span id="drawer-user-meta" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+            </div>
+          </div>
+          <button id="drawer-close-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft" aria-label="إغلاق القائمة">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p class="text-[11px] font-bold text-slate-400 px-3 mb-2">أقسام المنصة</p>
+        <nav class="space-y-1.5" aria-label="القائمة الجانبية">
+          <button data-tab="exams" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>المواد والامتحانات</span>
+          </button>
+          <button data-tab="summaries" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>الملخصات الدراسية</span>
+          </button>
+          <button data-tab="books" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span>الكتب الدراسية</span>
+          </button>
+          <button data-tab="grades" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>تقديراتك</span>
+          </button>
+          <button data-tab="developer" type="button" class="drawer-tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            <span>المطور</span>
+          </button>
+        </nav>
+
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-night-border">
+        <button id="drawer-logout-btn" type="button" class="w-full py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-bold transition">
+          تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- AUTH VIEW (Phone + Name + Level — No Gmail) -->
+  <main id="auth-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-surface dark:bg-night-card border border-slate-200/90 dark:border-night-border shadow-xl">
+      <!-- Brand Panel -->
+      <div class="lg:col-span-5 hero-calm p-7 sm:p-9 text-white flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-3 mb-7">
+            <div class="logo-slot w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center font-display font-black text-2xl text-white overflow-hidden">أ</div>
+            <div>
+              <h1 class="text-2xl font-black tracking-tight leading-none">منصة أنجزني</h1>
+              <span class="text-xs text-teal-100/90">ألوان هادئة ومريحة للمذاكرة الطويلة</span>
+            </div>
+          </div>
+          <p class="text-sm text-teal-50/90 leading-relaxed mb-6">
+            سجّل برقم تليفونك واسمك ومستواك الدراسي، وابدأ مذاكرة المواد الـ 8 بسهولة: امتحانات مقسمة بالفصول، ملخصات منظمة مع أدعية المذاكرة، وسجل "تقديراتك".
+          </p>
+          <div class="space-y-2.5 text-xs font-semibold text-white/95">
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+              <span class="w-2 h-2 rounded-full bg-amber-200 shrink-0"></span>
+              <span>امتحانات مقسمة لكل فصل بنتيجة فورية</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+              <span class="w-2 h-2 rounded-full bg-emerald-200 shrink-0"></span>
+              <span>ملخصات وكتب قابلة للتحميل والتصوير بحرية</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+              <span class="w-2 h-2 rounded-full bg-sky-200 shrink-0"></span>
+              <span>دعاء قبل المذاكرة ودعاء بعد الانتهاء</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-teal-100/90">
+          <span>متاحة للتحميل ولقطات الشاشة بحرية</span>
+          <button id="auth-salawat-btn" type="button" class="underline hover:text-amber-200 font-bold">صلِّ على النبي ﷺ</button>
+        </div>
+      </div>
+
+      <!-- Form Panel -->
+      <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">تسجيل الدخول برقم التليفون</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">بدون جيميل — فقط الاسم ورقم التليفون والمستوى</p>
+          </div>
+          <button id="auth-theme-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-night-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-night-soft transition" aria-label="تبديل الوضع الليلي">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-night-soft rounded-2xl mb-5">
+          <button id="mode-register-btn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-surface dark:bg-night-card text-calm-700 dark:text-teal-300 shadow-sm transition">تسجيل طالب جديد</button>
+          <button id="mode-login-btn" type="button" class="py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 transition">لدي حساب بالفعل</button>
+        </div>
+
+        <form id="auth-form" class="space-y-4">
+          <div id="register-fields" class="space-y-4">
+            <div>
+              <label for="auth-name" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">اسم الطالب</label>
+              <input id="auth-name" type="text" placeholder="اكتب اسمك ثلاثي أو ثنائي" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600" />
+            </div>
+            <div>
+              <label for="auth-level" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">المستوى الدراسي</label>
+              <select id="auth-level" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600">
+                <option value="المستوى الأول">المستوى الأول</option>
+                <option value="المستوى الثاني">المستوى الثاني</option>
+                <option value="المستوى الثالث">المستوى الثالث</option>
+                <option value="المستوى الرابع">المستوى الرابع</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="auth-phone" class="block text-xs font-bold mb-1.5 text-slate-700 dark:text-slate-200">رقم التليفون</label>
+            <input id="auth-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-calm-600" />
+          </div>
+
+          <p id="auth-error" class="hidden text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 rounded-xl px-3.5 py-2.5"></p>
+
+          <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm shadow-sm transition">دخول للمنصة</button>
+        </form>
+
+        <div class="relative my-5 text-center">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200 dark:border-night-border"></div></div>
+          <span class="relative px-3 bg-surface dark:bg-night-card text-xs text-slate-400">أو جرّب المنصة فوراً</span>
+        </div>
+
+        <button id="demo-login-btn" type="button" class="w-full py-2.5 rounded-xl border border-sage-600 text-sage-700 dark:text-emerald-300 hover:bg-sage-50 dark:hover:bg-night-soft font-display font-bold text-sm transition">
+          دخول سريع للتجربة (طالب — المستوى الأول)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Eye-Comfort Top Header with Right-Side 3-Line Menu Button -->
+    <header class="sticky top-0 z-30 bg-surface/95 dark:bg-night-card/95 backdrop-blur-md border-b border-slate-200/80 dark:border-night-border">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Right side: 3-line Hamburger Menu + Logo -->
+        <div class="flex items-center gap-3">
+          <button id="menu-open-btn" type="button" class="p-2.5 rounded-xl bg-calm-50 dark:bg-night-soft border border-calm-100 dark:border-night-border text-calm-800 dark:text-teal-300 hover:bg-calm-100 dark:hover:bg-slate-800 transition" aria-label="فتح قائمة الخانات">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2.5 text-right">
+            <div class="logo-slot w-10 h-10 rounded-xl hero-calm text-white flex items-center justify-center font-display font-black text-lg overflow-hidden shadow-sm">أ</div>
+            <div>
+              <span class="font-display font-black text-lg text-slate-900 dark:text-white block leading-none">أنجزني</span>
+              <span id="header-current-section" class="text-[11px] font-semibold text-calm-700 dark:text-teal-400">المواد والامتحانات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left side: Student Badge + Day/Night + Logout -->
+        <div class="flex items-center gap-2">
+          <span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-calm-50 dark:bg-night-soft border border-calm-100 dark:border-night-border text-xs font-bold text-calm-800 dark:text-teal-200"></span>
+          <button id="app-theme-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-night-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-night-soft transition" aria-label="تبديل الوضع الليلي">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button id="logout-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-night-border text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/30 dark:hover:text-rose-400 transition">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Calm Student Banner -->
+    <section id="student-banner" class="max-w-6xl w-full mx-auto px-4 pt-6">
+      <div class="hero-calm rounded-3xl p-5 sm:p-6 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold text-amber-200 mb-1">اللهم صلِّ وسلم على سيدنا محمد ﷺ</p>
+          <h2 id="banner-greeting" class="text-xl sm:text-2xl font-black leading-snug">أهلاً بك في منصة أنجزني</h2>
+          <p class="text-xs sm:text-sm text-teal-100/90 mt-1">اضغط على الـ 3 شرط على اليمين فوق للتنقل بين المواد والامتحانات والملخصات وتقديراتك.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
+            <span id="banner-exams-count" class="block text-xl font-display font-black leading-none">0</span>
+            <span class="text-[11px] text-teal-100">امتحان محلول</span>
+          </div>
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[88px]">
+            <span id="banner-avg-score" class="block text-xl font-display font-black leading-none">0%</span>
+            <span class="text-[11px] text-teal-100">متوسطك</span>
+          </div>
+          <div class="bg-white/15 border border-white/15 rounded-2xl px-4 py-2.5 text-center min-w-[78px]">
+            <span class="block text-xl font-display font-black leading-none">8</span>
+            <span class="text-[11px] text-teal-100">مواد</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dynamic Content -->
+    <main id="tab-content" class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 fade-in"></main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-night-border py-5 px-4 bg-surface/70 dark:bg-night-card/60">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span>منصة أنجزني التعليمية • تطوير: <strong class="text-slate-700 dark:text-slate-200">Eng: أحمد أبو الفضل &amp; إبراهيم أبو الفضل</strong></span>
+        <div class="flex items-center gap-4">
+          <button id="footer-salawat-btn" type="button" class="text-sage-700 dark:text-emerald-400 font-bold hover:underline">صلِّ على النبي ﷺ</button>
+          <button id="footer-dev-btn" type="button" class="text-calm-700 dark:text-teal-400 font-bold hover:underline">المطور</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./books.js?v=5"></script>
+  <script src="./summaries.js?v=5"></script>
+  <script src="./exams.js?v=5"></script>
+  <script>
+    /* ============================================================
+       1. إعدادات المطور والشعار والأدعية والرسائل التحفيزية
+       ============================================================ */
+    const DEVELOPER_INFO = {
+      names: ['Eng: أحمد أبو الفضل', 'إبراهيم أبو الفضل'],
+      whatsappDisplay: '01098860178',
+      whatsappIntl: '201098860178',
+      promoText: 'لو حابب تعمل باقة اتصالات أو فودافون أو وي بسعر رخيص',
+      subtitle: 'للتواصل المباشر مع مطوري منصة أنجزني أو لحجز الباقات المخفضة'
+    };
+
+    /* إعدادات الشعار التلقائي من مستودع GitHub (يدعم logo.jpg أو اسم صورة واتساب تلقائياً) */
+    const GITHUB_REPO = 'airnovaeg-ux/Engezny';
+    const LOGO_CANDIDATES = [
+      './logo.png',
+      './logo.jpg',
+      './logo.jpeg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpeg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%20PM.jpg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpeg',
+      './WhatsApp%20Image%202026-11-30%20at%204.35.14%E2%80%AFPM.jpg'
+    ];
+
+    const DUA_START_STUDY = 'اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.';
+    const DUA_END_STUDY = 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلمت، فردّه عند حاجتي إليه، إنك على كل شيء قدير، وحسبنا الله ونعم الوكيل.';
+
+    /* إشعارات متغيرة عند حل كل سؤال صحيح */
+    const CORRECT_ANSWER_TOASTS = [
+      'يابن الدحيحة!',
+      'بسم الله ما شاء الله!',
+      'طب مانت جامد أهو!',
+      'ده انت راجع للبرايم بقى!',
+      'وحش الوحوش!',
+      'براڤو عليك!'
+    ];
+
+    /* رسالة نتيجة الامتحان حسب النسبة المئوية */
+    function getScoreFeedbackMessage(pct) {
+      if (pct >= 90) return { msg: 'تحياتي ليك يا قدوة يابن القدوة', badge: 'ممتاز', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' };
+      if (pct >= 80) return { msg: 'ده انت دحيح الدفعة بقى', badge: 'جيد جداً مرتفع', cls: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300' };
+      if (pct >= 70) return { msg: 'لا انت برنس بقى', badge: 'جيد جداً', cls: 'bg-calm-100 text-calm-800 dark:bg-teal-950/50 dark:text-teal-300' };
+      if (pct >= 60) return { msg: 'شكلك هتعملها ولا إيه', badge: 'جيد', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300' };
+      if (pct >= 50) return { msg: 'هانت يا وحش', badge: 'مقبول', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300' };
+      if (pct >= 40) return { msg: 'ده انت على الله خالص', badge: 'يحتاج تركيز', cls: 'bg-orange-100 text-orange-800 dark:bg-orange-950/50 dark:text-orange-300' };
+      if (pct >= 30) return { msg: 'الكتاب بينده عليك يا صاحبي، يلا جولة كمان!', badge: 'راجع الملخص', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300' };
+      return { msg: 'محتاجين نراجع الملخصات من الأول يا بطل!', badge: 'ابدأ بالمراجعة', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300' };
+    }
+
+    /* ============================================================
+       2. المواد الدراسية الـ 8 (ألوان هادئة ومريحة للعين)
+       ============================================================ */
+    const SUBJECTS = (Array.isArray(window.ANGEZNY_SUBJECTS) && window.ANGEZNY_SUBJECTS.length) ? window.ANGEZNY_SUBJECTS : [
+  { id: 'modern-philosophy', name: 'الفلسفة الحديثة', badge: 'bg-slate-200/80 text-slate-800 dark:bg-slate-800 dark:text-slate-200', border: 'border-t-calm-700', driveBookUrl: '', bookTitle: 'كتاب الفلسفة الحديثة (PDF)' },
+  { id: 'social-psych', name: 'علم النفس الاجتماعي', badge: 'bg-calm-100 text-calm-900 dark:bg-teal-950/70 dark:text-teal-200', border: 'border-t-teal-600', driveBookUrl: '', bookTitle: 'كتاب علم النفس الاجتماعي (PDF)' },
+  { id: 'soc-ai', name: 'علم الاجتماع والذكاء الاصطناعي', badge: 'bg-sage-100 text-sage-700 dark:bg-emerald-950/70 dark:text-emerald-200', border: 'border-t-sage-600', driveBookUrl: '', bookTitle: 'كتاب علم الاجتماع والذكاء الاصطناعي (PDF)' },
+  { id: 'euro-lang', name: 'لغة أوروبية', badge: 'bg-amber-100/80 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200', border: 'border-t-amber-600', driveBookUrl: '', bookTitle: 'كتاب اللغة الأوروبية (PDF)' },
+  { id: 'social-stats', name: 'مبادئ الإحصاء الاجتماعي', badge: 'bg-cyan-100/80 text-cyan-900 dark:bg-cyan-950/60 dark:text-cyan-200', border: 'border-t-cyan-700', driveBookUrl: '', bookTitle: 'كتاب مبادئ الإحصاء الاجتماعي (PDF)' },
+  { id: 'arab-society', name: 'المجتمع العربي المعاصر', badge: 'bg-stone-200/80 text-stone-800 dark:bg-stone-800 dark:text-stone-200', border: 'border-t-stone-500', driveBookUrl: '', bookTitle: 'كتاب المجتمع العربي المعاصر (PDF)' },
+  { id: 'ict', name: 'ICT', badge: 'bg-indigo-100/80 text-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-200', border: 'border-t-indigo-600', driveBookUrl: '', bookTitle: 'كتاب تكنولوجيا المعلومات والاتصالات ICT (PDF)' },
+  { id: 'intro-soc', name: 'مدخل علم الاجتماع', badge: 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200', border: 'border-t-emerald-700', driveBookUrl: '', bookTitle: 'كتاب مدخل علم الاجتماع (PDF)' }
 ];
-​const DUA_START_STUDY = 'اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.';
-const DUA_END_STUDY = 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلمت، فردّه عند حاجتي إليه، إنك على كل شيء قدير، وحسبنا الله ونعم الوكيل.';
-​/* إشعارات متغيرة عند حل كل سؤال صحيح */
-const CORRECT_ANSWER_TOASTS = [
-'يابن الدحيحة!',
-'بسم الله ما شاء الله!',
-'طب مانت جامد أهو!',
-'ده انت راجع للبرايم بقى!',
-'وحش الوحوش!',
-'براڤو عليك!'
-];
-​/* رسالة نتيجة الامتحان حسب النسبة المئوية */
-function getScoreFeedbackMessage(pct) {
-if (pct >= 90) return { msg: 'تحياتي ليك يا قدوة يابن القدوة', badge: 'ممتاز', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' };
-if (pct >= 80) return { msg: 'ده انت دحيح الدفعة بقى', badge: 'جيد جداً مرتفع', cls: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300' };
-if (pct >= 70) return { msg: 'لا انت برنس بقى', badge: 'جيد جداً', cls: 'bg-calm-100 text-calm-800 dark:bg-teal-950/50 dark:text-teal-300' };
-if (pct >= 60) return { msg: 'شكلك هتعملها ولا إيه', badge: 'جيد', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300' };
-if (pct >= 50) return { msg: 'هانت يا وحش', badge: 'مقبول', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300' };
-if (pct >= 40) return { msg: 'ده انت على الله خالص', badge: 'يحتاج تركيز', cls: 'bg-orange-100 text-orange-800 dark:bg-orange-950/50 dark:text-orange-300' };
-if (pct >= 30) return { msg: 'الكتاب بينده عليك يا صاحبي، يلا جولة كمان!', badge: 'راجع الملخص', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300' };
-return { msg: 'محتاجين نراجع الملخصات من الأول يا بطل!', badge: 'ابدأ بالمراجعة', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300' };
-}
-​/* ============================================================
-2. المواد الدراسية الـ 8 (ألوان هادئة ومريحة للعين)
-============================================================ */
-const SUBJECTS = (Array.isArray(window.ANGEZNY_SUBJECTS) && window.ANGEZNY_SUBJECTS.length) ? window.ANGEZNY_SUBJECTS : [
-{ id: 'modern-philosophy', name: 'الفلسفة الحديثة', badge: 'bg-slate-200/80 text-slate-800 dark:bg-slate-800 dark:text-slate-200', border: 'border-t-calm-700', driveBookUrl: '', bookTitle: 'كتاب الفلسفة الحديثة (PDF)' },
-{ id: 'social-psych', name: 'علم النفس الاجتماعي', badge: 'bg-calm-100 text-calm-900 dark:bg-teal-950/70 dark:text-teal-200', border: 'border-t-teal-600', driveBookUrl: '', bookTitle: 'كتاب علم النفس الاجتماعي (PDF)' },
-{ id: 'soc-ai', name: 'علم الاجتماع والذكاء الاصطناعي', badge: 'bg-sage-100 text-sage-700 dark:bg-emerald-950/70 dark:text-emerald-200', border: 'border-t-sage-600', driveBookUrl: '', bookTitle: 'كتاب علم الاجتماع والذكاء الاصطناعي (PDF)' },
-{ id: 'euro-lang', name: 'لغة أوروبية', badge: 'bg-amber-100/80 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200', border: 'border-t-amber-600', driveBookUrl: '', bookTitle: 'كتاب اللغة الأوروبية (PDF)' },
-{ id: 'social-stats', name: 'مبادئ الإحصاء الاجتماعي', badge: 'bg-cyan-100/80 text-cyan-900 dark:bg-cyan-950/60 dark:text-cyan-200', border: 'border-t-cyan-700', driveBookUrl: '', bookTitle: 'كتاب مبادئ الإحصاء الاجتماعي (PDF)' },
-{ id: 'arab-society', name: 'المجتمع العربي المعاصر', badge: 'bg-stone-200/80 text-stone-800 dark:bg-stone-800 dark:text-stone-200', border: 'border-t-stone-500', driveBookUrl: '', bookTitle: 'كتاب المجتمع العربي المعاصر (PDF)' },
-{ id: 'ict', name: 'ICT', badge: 'bg-indigo-100/80 text-indigo-900 dark:bg-indigo-950/60 dark:text-indigo-200', border: 'border-t-indigo-600', driveBookUrl: '', bookTitle: 'كتاب تكنولوجيا المعلومات والاتصالات ICT (PDF)' },
-{ id: 'intro-soc', name: 'مدخل علم الاجتماع', badge: 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200', border: 'border-t-emerald-700', driveBookUrl: '', bookTitle: 'كتاب مدخل علم الاجتماع (PDF)' }
-];
-​/* ============================================================
-3. الامتحانات مقسمة حسب المادة ← الفصول (الفصل الأول، الثاني...)
-============================================================ */
-const EXAMS = (Array.isArray(window.ANGEZNY_EXAMS) && window.ANGEZNY_EXAMS.length) ? window.ANGEZNY_EXAMS : [
-{
-id: 'exam-social-psych-ch1',
-subjectId: 'social-psych',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: مفهوم علم النفس الاجتماعي والتنشئة',
-questions: [
-{ q: 'يهتم علم النفس الاجتماعي بدراسة سلوك الفرد من حيث:', options: ['تأثره وتأثيره في الآخرين والمواقف الاجتماعية', 'وظائف الأعضاء البيولوجية فقط', 'دراسة الصخور والطبقات الأرضية', 'الحسابات المالية للشركات'], correct: 0, explain: 'يركز علم النفس الاجتماعي على كيفية تأثر أفكار ومشاعر وسلوك الفرد بوجود الآخرين.' },
-{ q: 'المقصود بـ "التنشئة الاجتماعية" هو:', options: ['العملية التي يكتسب بها الفرد قيم وثقافة مجتمعه', 'تغيير مكان السكن فقط', 'استخدام أجهزة الكمبيوتر الحديثة', 'ممارسة الرياضة البدنية'], correct: 0, explain: 'التنشئة الاجتماعية تنقل القيم والعادات واللغة للفرد منذ الطفولة ليتكيف مع مجتمعه.' },
-{ q: 'من أهم مؤسسات التنشئة الاجتماعية الأولية للفرد:', options: ['الأسرة', 'البنوك التجارية', 'شركات الطيران', 'المصانع الكبرى'], correct: 0, explain: 'الأسرة هي البيئة الأولى التي يتعلم فيها الطفل القيم والسلوكيات الأساسية.' }
-]
-},
-{
-id: 'exam-social-psych-ch2',
-subjectId: 'social-psych',
-chapter: 'الفصل الثاني',
-title: 'الفصل الثاني: الاتجاهات النفسية وتكوينها',
-questions: [
-{ q: 'تُعد "الاتجاهات النفسية" استعداداً مكتسباً يوجه استجابة الفرد نحو موضوع معين بالقبول أو الرفض.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'الاتجاهات ليست فطرية بل تُكتسب عبر الخبرة والبيئة وتحدد موقف الفرد.' },
-{ q: 'يتكون الاتجاه النفسي من ثلاثة مكونات رئيسية هي:', options: ['معرفي ووجداني وسلوكي', 'فيزيائي وكيميائي فقط', 'اقتصادي ومالي فقط', 'جغرافي وتاريخي فقط'], correct: 0, explain: 'المكون المعرفي يشمل الأفكار، والوجداني يشمل المشاعر، والسلوكي يشمل التصرف الفعلي.' }
-]
-},
-{
-id: 'exam-modern-phil-ch1',
-subjectId: 'modern-philosophy',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: نشأة الفلسفة الحديثة وديكارت',
-questions: [
-{ q: 'يُعرف الفيلسوف رينيه ديكارت بمقولته الشهيرة:', options: ['أنا أفكر إذن أنا موجود', 'المادة لا تفنى ولا تستحدث', 'البقاء للأصلح', 'الإنسان مدني بطبعه فقط'], correct: 0, explain: 'استخدم ديكارت الشك المنهجي للوصول إلى يقين أول وهو وجود الذات المفكرة.' },
-{ q: 'تركز المدرسة التجريبية في الفلسفة الحديثة على أن مصدر المعرفة الأساسي هو:', options: ['التجربة والحواس', 'الأحلام فقط', 'الوراثة الجينية', 'الخيال الشعري'], correct: 0, explain: 'يرى التجريبيون مثل جون لوك أن العقل يولد كصفحة بيضاء وتخط فيها التجربة الحسية المعرفة.' },
-{ q: 'ارتبطت الفلسفة الحديثة بنهضة التفكير العلمي والاعتماد على العقل والمنهج.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'بدأت الفلسفة الحديثة بالتحرر من التقليد والتركيز على العقل والمنهج العلمي.' }
-]
-},
-{
-id: 'exam-soc-ai-ch1',
-subjectId: 'soc-ai',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: الذكاء الاصطناعي والتحولات الاجتماعية',
-questions: [
-{ q: 'يدرس علم الاجتماع والذكاء الاصطناعي بشكل أساسي:', options: ['تأثير الأنظمة الذكية على العمل والعلاقات والمجتمع', 'كيفية تصنيع الأسلاك النحاسية فقط', 'تاريخ الحضارات القديمة', 'تشريح النباتات'], correct: 0, explain: 'يهتم هذا المجال بآثار الخوارزميات والذكاء الاصطناعي على الوظائف والخصوصية والعدالة الاجتماعية.' },
-{ q: 'مصطلح "التحيز الخوارزمي" يعني:', options: ['إنتاج الذكاء الاصطناعي لقرارات غير عادلة بسبب بيانات تدريب متحيزة', 'سرعة الاتصال بالإنترنت', 'زيادة سعة بطارية الهاتف', 'تغيير ألوان الشاشة'], correct: 0, explain: 'تتعلم الأنظمة الذكية من البيانات، وإذا كانت البيانات منحازة فإنها تعكس نفس التحيز.' },
-{ q: 'تؤثر الأتمتة والذكاء الاصطناعي على طبيعة سوق العمل وتُنشئ مهارات ووظائف جديدة.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'الأتمتة تغيّر شكل بعض الوظائف التقليدية وفي المقابل تخلق مجالات عمل رقمية جديدة.' }
-]
-},
-{
-id: 'exam-ict-ch1',
-subjectId: 'ict',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: أساسيات تكنولوجيا المعلومات والشبكات',
-questions: [
-{ q: 'يرمز اختصار ICT إلى:', options: ['تكنولوجيا المعلومات والاتصالات', 'نظام النقل الدولي', 'المركز التجاري العالمي', 'قواعد اللغة الإنجليزية'], correct: 0, explain: 'ICT هو اختصار لـ Information and Communication Technology.' },
-{ q: 'من أمثلة التخزين السحابي (Cloud Storage) التي تتيح حفظ الملفات عبر الإنترنت:', options: ['Google Drive', 'لوحة المفاتيح', 'الطابعة الليزر', 'شاشة العرض'], correct: 0, explain: 'Google Drive خدمة تخزين سحابي تحفظ الملفات على خوادم الإنترنت للوصول إليها من أي جهاز.' },
-{ q: 'بروتوكول HTTPS يوفّر طبقة أمان وتشفير للبيانات المتبادلة عبر الويب مقارنة بـ HTTP.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'حرف S في HTTPS يشير إلى Secure أي اتصال مشفر يحمي بيانات المستخدم.' }
-]
-},
-{
-id: 'exam-intro-soc-ch1',
-subjectId: 'intro-soc',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: نشأة وموضوع علم الاجتماع',
-questions: [
-{ q: 'يدرس علم الاجتماع بشكل رئيسي:', options: ['المجتمع الإنساني والظواهر والعلاقات الاجتماعية', 'حركة الكواكب والنجوم', 'التفاعلات الكيميائية في المعمل', 'برمجة ألعاب الفيديو'], correct: 0, explain: 'علم الاجتماع هو العلم الذي يدرس البناء الاجتماعي والتفاعلات والمؤسسات داخل المجتمع.' },
-{ q: 'يُعد العالم العربي عبد الرحمن بن خلدون من أوائل المؤسسين لعلم العمران البشري (الاجتماع).', options: ['صحيح', 'خطأ'], correct: 0, explain: 'وضع ابن خلدون في مقدمته أسس دراسة العمران البشري وتطور المجتمعات.' },
-{ q: 'من أمثلة المؤسسات الاجتماعية الأساسية في أي مجتمع:', options: ['الأسرة والتعليم والاقتصاد', 'المعادن والصخور', 'الغلاف الجوي', 'المحيطات'], correct: 0, explain: 'المؤسسات الاجتماعية هي النظم المنظمة لحياة الأفراد مثل الأسرة والمدرسة والاقتصاد.' }
-]
-},
-{
-id: 'exam-social-stats-ch1',
-subjectId: 'social-stats',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: مقاييس النزعة المركزية والعينات',
-questions: [
-{ q: 'المتوسط الحسابي لمجموعة القيم (4، 6، 8) هو:', options: ['6', '4', '8', '18'], correct: 0, explain: 'المتوسط الحسابي = مجموع القيم ÷ عددها = (4 + 6 + 8) ÷ 3 = 6.' },
-{ q: 'القيمة الأكثر تكراراً في مجموعة من البيانات تُسمى:', options: ['المنوال', 'المدى', 'العينة العشوائية', 'الانحراف'], correct: 0, explain: 'المنوال (Mode) هو القيمة التي تتكرر أكثر من غيرها في البيانات.' },
-{ q: 'تُستخدم "العينة" في البحث الاجتماعي لتمثيل المجتمع الأصلي عندما يصعب دراسة جميع أفراده.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'العينة توفر الوقت والجهد وتسمح بتعميم النتائج إذا اختيرت بطريقة علمية سليمة.' }
-]
-},
-{
-id: 'exam-arab-society-ch1',
-subjectId: 'arab-society',
-chapter: 'الفصل الأول',
-title: 'الفصل الأول: المقومات الثقافية والتحولات المعاصرة',
-questions: [
-{ q: 'من أبرز المقومات الثقافية المشتركة التي تجمع المجتمع العربي:', options: ['اللغة العربية والتاريخ المشترك', 'المناخ القطبي البارد', 'استخدام عملة واحدة فقط', 'العزلة الجغرافية التامة'], correct: 0, explain: 'تمثل اللغة العربية والتاريخ والتراث الثقافي أبرز الروابط المشتركة بين المجتمعات العربية.' },
-{ q: 'ساهمت التحولات الرقمية ووسائل التواصل في تغيير أنماط التفاعل الاجتماعي داخل المجتمع العربي المعاصر.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'أثرت التكنولوجيا الحديثة بشكل مباشر في التواصل والتعليم والعمل والثقافة اليومية.' }
-]
-},
-{
-id: 'exam-euro-lang-unit1',
-subjectId: 'euro-lang',
-chapter: 'الوحدة الأولى',
-title: 'لغة أوروبية — الوحدة الأولى: Social / Professional Life (شامل)',
-questions: [
-{ q: 'Which verb collocates correctly with "a musical instrument"?', options: ['play', 'do', 'spend', 'eat'], correct: 0, explain: 'الفعل play يأتي مع الرياضة والآلات الموسيقية والألعاب (play a musical instrument).' },
-{ q: 'We usually ______ a barbecue at the weekend.', options: ['have', 'go', 'play', 'lend'], correct: 0, explain: 'المتلازمة الصحيحة هي have a barbecue (يقيم حفل شواء).' },
-{ q: 'What does "Voluntary work" mean?', options: ['Work done by choice without pay', 'Work forced by a manager for high pay', 'An unexpected gift from a friend', 'Sleeping at least 7 hours'], correct: 0, explain: 'Voluntary تعني تطوعي، أي عمل يتم باختيارك وبدون أجر.' },
-{ q: 'A "Habit" is:', options: ['A usual way of behaving done regularly', 'A sudden wall of snow', 'A chance to do something once', 'A feeling of danger'], correct: 0, explain: 'Habit تعني عادة أو طريقة معتادة في التصرف بانتظام.' },
-{ q: 'Which sentence asks a correct Subject Question (سؤال عن الفاعل)?', options: ['Who exercises every day?', 'Who does exercise every day?', 'Who did exercises every day?', 'Who do exercise every day?'], correct: 0, explain: 'في سؤال الفاعل بـ Who أو What لا نستخدم do/does/did ويبقى ترتيب الجملة كما هو.' },
-{ q: 'Why ______ he left the office early?', options: ['has', 'does', 'did', 'do'], correct: 0, explain: 'مع الفعل المساعد has في الأزمنة التامة نستخدم has مباشرة ولا نستخدم does/did.' },
-{ q: 'She ______ go to school yesterday because she was tired.', options: ["didn't", "didn't went", "doesn't", "wasn't"], correct: 0, explain: 'في نفي الماضي البسيط نستخدم didn’t وبعدها الفعل في المصدر (go) بدون إضافات.' },
-{ q: 'Choose the correct past form of "study":', options: ['studied', 'studyed', 'studdied', 'studying'], correct: 0, explain: 'إذا انتهى الفعل بحرف ساكن + y نحذف y ونضيف ied (study → studied).' },
-{ q: 'It was raining, ______ we stayed at home.', options: ['so', 'but', 'which', 'because of'], correct: 0, explain: 'نستخدم so لربط السبب بالنتيجة (لذلك)، بينما but للتناقض.' },
-{ q: 'She studied hard, ______ she didn’t pass the exam.', options: ['but', 'so', 'and', 'then'], correct: 0, explain: 'نستخدم but (لكن) للربط بين فكرتين متناقضتين.' },
-{ q: 'What does "Borrow money" mean?', options: ['To take money with the intention of returning it later', 'To give money permanently as a gift', 'To spend money on clothes', 'To earn a high salary'], correct: 0, explain: 'Borrow تعني يستلف مؤقتاً ليردها لاحقاً، بينما lend تعني يُقرض.' },
-{ q: 'Which question word is used for a choice between specific options?', options: ['Which', 'What', 'When', 'How often'], correct: 0, explain: 'نستخدم Which للاختيار بين خيارات محددة، أما What فللسؤال العام.' }
-]
-},
-{
-id: 'exam-euro-lang-unit2',
-subjectId: 'euro-lang',
-chapter: 'الوحدة الثانية',
-title: 'لغة أوروبية — الوحدة الثانية: Work-Life Balance (شامل)',
-questions: [
-{ q: 'Look! The children ______ in the garden right now.', options: ['are playing', 'play', 'played', 'playing'], correct: 0, explain: 'مع كلمة Look أو حدث يقع الآن نستخدم المضارع المستمر (am/is/are + verb-ing).' },
-{ q: 'I ______ in Cairo this week because of a temporary project.', options: ['am working', 'work', 'worked', 'works'], correct: 0, explain: 'نستخدم المضارع المستمر للتعبير عن وضع مؤقت (temporary) مثل this week.' },
-{ q: 'Choose the correct -ing form of the verb "tie":', options: ['tying', 'tieing', 'tyeing', 'tiing'], correct: 0, explain: 'الأفعال المنتهية بـ (ie) مثل die/lie/tie تتحول إلى (y) قبل إضافة ing.' },
-{ q: 'Choose the correct -ing form of the verb "swim":', options: ['swimming', 'swiming', 'swimmng', 'swimeing'], correct: 0, explain: 'في الأفعال القصيرة المنتهية بساكن قبله متحرك (CVC) نضاعف الحرف الأخير (swim → swimming).' },
-{ q: 'Who is a "Personal Trainer"?', options: ['A person who helps clients improve their physical fitness safely', 'A person who designs clothes and accessories', 'A person who flies a commercial aircraft', 'A specialist who gives advice on computer systems'], correct: 0, explain: 'Personal Trainer هو المدرب البدني الشخصي لتحسين اللياقة بأمان.' },
-{ q: 'What does "Retail" mean?', options: ['Selling goods directly to the public', 'Flying in bad weather', 'Attending business meetings', 'Rescuing climbers in trouble'], correct: 0, explain: 'Retail تعني قطاع التجزئة أو البيع المباشر للجمهور.' },
-{ q: 'In "The Mountain Rescuers", what does Hartmann say is the best thing about the job?', options: ['Saving lives is its own reward', 'Getting long holidays', 'Receiving big tips from climbers', 'Working in a warm office'], correct: 0, explain: 'قال هارتمان إن إنقاذ الأرواح هو مكافأة بحد ذاته (Saving lives is its own reward).' },
-{ q: 'Why do the mountain rescuers sometimes get angry with climbers?', options: ['Because climbers risk their lives by venturing unprepared', 'Because climbers don’t pay them', 'Because climbers fly helicopters', 'Because climbers stay calm in emergencies'], correct: 0, explain: 'يغضب المنقذون لأن المتسلقين يخاطرون بحياتهم بالخروج بدون استعداد.' },
-{ q: 'According to Schmidt, what do rescued people hardly ever do?', options: ['Say thank you', 'Panic on the mountain', 'Call emergency services', 'Ski down the mountain'], correct: 0, explain: 'ذكر شميت أن الأشخاص الذين يتم إنقاذهم نادراً ما يقولون شكراً (hardly ever say thank you).' },
-{ q: 'What is an "Avalanche"?', options: ['A sudden wall of snow', 'A dangerous computer virus', 'A routine business meeting', 'A type of musical instrument'], correct: 0, explain: 'Avalanche تعني انهيار جليدي (جدار مفاجئ من الثلج).' },
-{ q: 'Teachers often have to ______ problems in class.', options: ['deal with', 'report to', 'fly', 'tie'], correct: 0, explain: 'الفعل المركب deal with يعني يتعامل مع (مشاكل أو عملاء).' },
-{ q: 'A typical day for me involves ______ meetings.', options: ['attending', 'attend', 'attended', 'to attending'], correct: 0, explain: 'الفعل involves يأتي بعده الفعل مضافاً له (ing) مثل attending.' }
-]
-}
-];
-​/* ============================================================
-4. الملخصات المرفوعة لكل مادة (مادة ← قائمة الملخصات ← قراءة)
-============================================================ */
-const SUMMARIES = (window.ANGEZNY_SUMMARIES && Object.keys(window.ANGEZNY_SUMMARIES).length) ? window.ANGEZNY_SUMMARIES : {
-'modern-philosophy': [
-{ id: 'sum-mp-1', title: 'ملخص الفصل الأول: نشأة الفلسفة الحديثة', isFinal: false, fileUrl: '', points: ['تحولت الفلسفة الحديثة من الاعتماد على التقليد إلى الاعتماد على العقل والمنهج العلمي.', 'ديكارت قدّم الشك المنهجي للوصول إلى يقين "أنا أفكر إذن أنا موجود".', 'انقسمت اتجاهات المعرفة بين العقلانية (العقل مصدر المعرفة) والتجريبية (الحواس والتجربة).'] },
-{ id: 'sum-mp-2', title: 'ملخص الفصل الثاني: العقلانية والتجريبية', isFinal: false, fileUrl: '', points: ['العقلانية ترى أن العقل يمتلك أفكاراً فطرية تقود إلى الحقيقة.', 'التجريبية تؤكد أن الحواس والخبرة اليومية هما أساس المعرفة البشرية.'] }
-],
-'social-psych': [
-{ id: 'sum-sp-1', title: 'ملخص الفصل الأول: مفهوم علم النفس الاجتماعي', isFinal: false, fileUrl: '', points: ['يدرس كيف تؤثر الجماعة والمواقف الاجتماعية على سلوك وأفكار الفرد.', 'التنشئة الاجتماعية هي العملية المستمرة لاكتساب قيم وعادات المجتمع.', 'الاتجاهات النفسية تتكون من ثلاث مكونات: معرفي (أفكار)، وجداني (مشاعر)، وسلوكي (تصرف).'] }
-],
-'soc-ai': [
-{ id: 'sum-sa-1', title: 'ملخص الفصل الأول: الذكاء الاصطناعي والمجتمع', isFinal: false, fileUrl: '', points: ['يركز على أثر الخوارزميات والأتمتة على سوق العمل والخصوصية الرقمية.', 'التحيز الخوارزمي يحدث عند تدريب الأنظمة على بيانات غير متوازنة أو منحازة.', 'الفجوة الرقمية تعكس التفاوت في الوصول إلى التكنولوجيا والمهارات الحديثة بين فئات المجتمع.'] }
-],
-'euro-lang': [
-{
-id: 'sum-el-unit1',
-title: 'لغة أوروبية — ملخص الوحدة الأولى: Social / Professional Life (EUR110)',
-isFinal: false,
-fileUrl: './euro-unit1.pdf',
-fileName: 'ملخص يونت 1.pdf (euro-unit1.pdf)',
-points: [
-'متلازمات الأفعال (Collocations): play (a sport / musical instrument / games) • spend (time with family / money) • eat (out / good food) • have (time off / a barbecue / a party) • go (shopping / on holiday / for a walk / out).',
-'أسرار السعادة السبعة (The 7 Secrets): 1. Prioritize Rest (7 ساعات نوم على الأقل) • 2. Move in Nature (المشي ينشط العقل) • 3. Cultivate Curiosity (الفضول يؤدي للرضا) • 4. Give Generously (العمل التطوعي بدون أجر) • 5. Connect Deeply (شبكة العلاقات تطيل العمر) • 6. Practice Mindfulness (استمتع باللحظة) • 7. Share Your Smile (الابتسامة تذكر بأوقات سعيدة).',
-'أهم كلمات القراءة: Habit (عادة) • Unexpected (غير متوقع) • Voluntary (تطوعي بدون أجر) • Curious (فضولي/شغوف بالتعلم) • Satisfaction (رضا وسرور) • Opportunity (فرصة).',
-'تكوين السؤال (Yes/No & Wh-): مع do/does/did نستخدم الفعل في المصدر (Base Verb). مع Verb to Be (am/is/are/was/were) أو الأفعال الناقصة (can/will/must) أو الأزمنة التامة (have/has) نعكس الفاعل والفعل ولا نستخدم do/does/did أبداً.',
-'سؤال الفاعل (Subject Question): عند السؤال عن الفاعل بـ Who أو What لا نستخدم do/does/did (مثال: Who exercises every day?).',
-'الماضي البسيط (Past Simple): للأحداث المنتهية في الماضي (yesterday / last / ago / in 2020). المنتظم نضيف ed (أو d / ied / مضاعفة الساكن في CVC)، وفي النفي والسؤال نستخدم didn’t / did + الفعل في المصدر.',
-'الروابط والمحادثة: so للنتيجة (Cause → Result) و but للتناقض (Contrast) • تعبيرات مهمة: borrow money (يستلف) مقابل lend money (يُقرض) • invite someone to.'
-]
-},
-{
-id: 'sum-el-unit2',
-title: 'لغة أوروبية — ملخص الوحدة الثانية: Work-Life Balance (التوازن بين العمل والحياة)',
-isFinal: false,
-fileUrl: './euro-unit2.pdf',
-fileName: 'ملخص يونت 2.pdf (euro-unit2.pdf)',
-points: [
-'المضارع المستمر (Present Continuous): يتكون من (am/is/are + verb-ing) ويُستخدم لحدث يقع الآن (right now / at the moment / Look!) أو وضع مؤقت (this week / this month)، بخلاف المضارع البسيط للوضع الدائم.',
-'قواعد إضافة (-ing): الأفعال القصيرة (حرف ساكن قبله متحرك) نضاعف الحرف الأخير (run → running، sit → sitting، swim → swimming، stop → stopping). المنتهي بـ (ie) يتحول إلى (y + ing) مثل (die → dying، lie → lying، tie → tying).',
-'أهم الوظائف: Fashion Designer (مصمم أزياء) • Personal Trainer (مدرب بدني) • Rescue Worker (عامل إنقاذ) • Pilot (طيار) • Retail (البيع المباشر للجمهور) • IT Consultant (مستشار تكنولوجيا المعلومات) • Sales Rep (مندوب مبيعات).',
-'قصة القراءة (The Mountain Rescuers): الفريق بقيادة Martin Schmidt (طيار) و Klaus Hartmann (مسعف). أكبر المخاطر: الطقس السيئ (bad weather) والانهيار الجليدي (avalanche = جدار ثلجي مفاجئ). المشكلة: المتسلقون يخرجون بدون استعداد ويصابون بالذعر (panic). المكافأة: إنقاذ الأرواح بحد ذاته ونادراً ما يقول الناجون شكراً.',
-'تعبيرات الخطر والعمل: Emergency (طوارئ) • be in serious danger (في خطر شديد) • Skier (متزلج) • أفعال العمل: deal with (يتعامل مع) • manage/organize (يدير/ينظم) • prepare (يجهز) • report to (يقدم تقريراً إلى) • get a good salary • لاحظ: involves + verb-ing (مثال: involves attending meetings).'
-]
-}
-],
-'social-stats': [
-{ id: 'sum-ss-1', title: 'ملخص الفصل الأول: مقاييس النزعة المركزية', isFinal: false, fileUrl: '', points: ['المتوسط الحسابي: مجموع القيم مقسوماً على عددها.', 'الوسيط: القيمة التي تتوسط البيانات بعد ترتيبها تصاعدياً أو تنازلياً.', 'المنوال: القيمة الأكثر تكراراً في مجموعة البيانات.'] }
-],
-'arab-society': [
-{ id: 'sum-as-1', title: 'ملخص الفصل الأول: خصائص المجتمع العربي المعاصر', isFinal: false, fileUrl: '', points: ['يجمع بين الروابط الثقافية المشتركة (اللغة والتاريخ) والتنوع الجغرافي والاجتماعي.', 'يشهد تحولات متسارعة في التعليم والتحضر والعمل بفعل التكنولوجيا والعولمة.', 'تُعد الأسرة والشباب والتعليم من أهم محاور دراسة التغير الاجتماعي العربي.'] }
-],
-'ict': [
-{ id: 'sum-ict-1', title: 'ملخص الفصل الأول: أساسيات تكنولوجيا المعلومات (ICT)', isFinal: false, fileUrl: '', points: ['تشمل مكونات الحاسب (Hardware & Software) والشبكات والإنترنت.', 'التخزين السحابي مثل Google Drive يتيح حفظ ومشاركة الملفات بسهولة من أي جهاز.', 'الأمن السيبراني يعتمد على كلمات مرور قوية واستخدام مواقع مشفرة (HTTPS).'] }
-],
-'intro-soc': [
-{ id: 'sum-is-1', title: 'ملخص الفصل الأول: نشأة وموضوع علم الاجتماع', isFinal: false, fileUrl: '', points: ['يدرس علم الاجتماع البناء الاجتماعي، التفاعل، التغير الاجتماعي، والمؤسسات.', 'أسهم ابن خلدون في تأسيس "علم العمران البشري" قبل ظهور المصطلح الحديث.', 'من أبرز المؤسسات الاجتماعية: الأسرة، النظام التعليمي، والنظام الاقتصادي.'] }
-]
+
+    /* ============================================================
+       3. الامتحانات مقسمة حسب المادة ← الفصول (الفصل الأول، الثاني...)
+       ============================================================ */
+    const EXAMS = (Array.isArray(window.ANGEZNY_EXAMS) && window.ANGEZNY_EXAMS.length) ? window.ANGEZNY_EXAMS : [
+      {
+        id: 'exam-social-psych-ch1',
+        subjectId: 'social-psych',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: مفهوم علم النفس الاجتماعي والتنشئة',
+        questions: [
+          { q: 'يهتم علم النفس الاجتماعي بدراسة سلوك الفرد من حيث:', options: ['تأثره وتأثيره في الآخرين والمواقف الاجتماعية', 'وظائف الأعضاء البيولوجية فقط', 'دراسة الصخور والطبقات الأرضية', 'الحسابات المالية للشركات'], correct: 0, explain: 'يركز علم النفس الاجتماعي على كيفية تأثر أفكار ومشاعر وسلوك الفرد بوجود الآخرين.' },
+          { q: 'المقصود بـ "التنشئة الاجتماعية" هو:', options: ['العملية التي يكتسب بها الفرد قيم وثقافة مجتمعه', 'تغيير مكان السكن فقط', 'استخدام أجهزة الكمبيوتر الحديثة', 'ممارسة الرياضة البدنية'], correct: 0, explain: 'التنشئة الاجتماعية تنقل القيم والعادات واللغة للفرد منذ الطفولة ليتكيف مع مجتمعه.' },
+          { q: 'من أهم مؤسسات التنشئة الاجتماعية الأولية للفرد:', options: ['الأسرة', 'البنوك التجارية', 'شركات الطيران', 'المصانع الكبرى'], correct: 0, explain: 'الأسرة هي البيئة الأولى التي يتعلم فيها الطفل القيم والسلوكيات الأساسية.' }
+        ]
+      },
+      {
+        id: 'exam-social-psych-ch2',
+        subjectId: 'social-psych',
+        chapter: 'الفصل الثاني',
+        title: 'الفصل الثاني: الاتجاهات النفسية وتكوينها',
+        questions: [
+          { q: 'تُعد "الاتجاهات النفسية" استعداداً مكتسباً يوجه استجابة الفرد نحو موضوع معين بالقبول أو الرفض.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'الاتجاهات ليست فطرية بل تُكتسب عبر الخبرة والبيئة وتحدد موقف الفرد.' },
+          { q: 'يتكون الاتجاه النفسي من ثلاثة مكونات رئيسية هي:', options: ['معرفي ووجداني وسلوكي', 'فيزيائي وكيميائي فقط', 'اقتصادي ومالي فقط', 'جغرافي وتاريخي فقط'], correct: 0, explain: 'المكون المعرفي يشمل الأفكار، والوجداني يشمل المشاعر، والسلوكي يشمل التصرف الفعلي.' }
+        ]
+      },
+      {
+        id: 'exam-modern-phil-ch1',
+        subjectId: 'modern-philosophy',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: نشأة الفلسفة الحديثة وديكارت',
+        questions: [
+          { q: 'يُعرف الفيلسوف رينيه ديكارت بمقولته الشهيرة:', options: ['أنا أفكر إذن أنا موجود', 'المادة لا تفنى ولا تستحدث', 'البقاء للأصلح', 'الإنسان مدني بطبعه فقط'], correct: 0, explain: 'استخدم ديكارت الشك المنهجي للوصول إلى يقين أول وهو وجود الذات المفكرة.' },
+          { q: 'تركز المدرسة التجريبية في الفلسفة الحديثة على أن مصدر المعرفة الأساسي هو:', options: ['التجربة والحواس', 'الأحلام فقط', 'الوراثة الجينية', 'الخيال الشعري'], correct: 0, explain: 'يرى التجريبيون مثل جون لوك أن العقل يولد كصفحة بيضاء وتخط فيها التجربة الحسية المعرفة.' },
+          { q: 'ارتبطت الفلسفة الحديثة بنهضة التفكير العلمي والاعتماد على العقل والمنهج.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'بدأت الفلسفة الحديثة بالتحرر من التقليد والتركيز على العقل والمنهج العلمي.' }
+        ]
+      },
+      {
+        id: 'exam-soc-ai-ch1',
+        subjectId: 'soc-ai',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: الذكاء الاصطناعي والتحولات الاجتماعية',
+        questions: [
+          { q: 'يدرس علم الاجتماع والذكاء الاصطناعي بشكل أساسي:', options: ['تأثير الأنظمة الذكية على العمل والعلاقات والمجتمع', 'كيفية تصنيع الأسلاك النحاسية فقط', 'تاريخ الحضارات القديمة', 'تشريح النباتات'], correct: 0, explain: 'يهتم هذا المجال بآثار الخوارزميات والذكاء الاصطناعي على الوظائف والخصوصية والعدالة الاجتماعية.' },
+          { q: 'مصطلح "التحيز الخوارزمي" يعني:', options: ['إنتاج الذكاء الاصطناعي لقرارات غير عادلة بسبب بيانات تدريب متحيزة', 'سرعة الاتصال بالإنترنت', 'زيادة سعة بطارية الهاتف', 'تغيير ألوان الشاشة'], correct: 0, explain: 'تتعلم الأنظمة الذكية من البيانات، وإذا كانت البيانات منحازة فإنها تعكس نفس التحيز.' },
+          { q: 'تؤثر الأتمتة والذكاء الاصطناعي على طبيعة سوق العمل وتُنشئ مهارات ووظائف جديدة.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'الأتمتة تغيّر شكل بعض الوظائف التقليدية وفي المقابل تخلق مجالات عمل رقمية جديدة.' }
+        ]
+      },
+      {
+        id: 'exam-ict-ch1',
+        subjectId: 'ict',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: أساسيات تكنولوجيا المعلومات والشبكات',
+        questions: [
+          { q: 'يرمز اختصار ICT إلى:', options: ['تكنولوجيا المعلومات والاتصالات', 'نظام النقل الدولي', 'المركز التجاري العالمي', 'قواعد اللغة الإنجليزية'], correct: 0, explain: 'ICT هو اختصار لـ Information and Communication Technology.' },
+          { q: 'من أمثلة التخزين السحابي (Cloud Storage) التي تتيح حفظ الملفات عبر الإنترنت:', options: ['Google Drive', 'لوحة المفاتيح', 'الطابعة الليزر', 'شاشة العرض'], correct: 0, explain: 'Google Drive خدمة تخزين سحابي تحفظ الملفات على خوادم الإنترنت للوصول إليها من أي جهاز.' },
+          { q: 'بروتوكول HTTPS يوفّر طبقة أمان وتشفير للبيانات المتبادلة عبر الويب مقارنة بـ HTTP.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'حرف S في HTTPS يشير إلى Secure أي اتصال مشفر يحمي بيانات المستخدم.' }
+        ]
+      },
+      {
+        id: 'exam-intro-soc-ch1',
+        subjectId: 'intro-soc',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: نشأة وموضوع علم الاجتماع',
+        questions: [
+          { q: 'يدرس علم الاجتماع بشكل رئيسي:', options: ['المجتمع الإنساني والظواهر والعلاقات الاجتماعية', 'حركة الكواكب والنجوم', 'التفاعلات الكيميائية في المعمل', 'برمجة ألعاب الفيديو'], correct: 0, explain: 'علم الاجتماع هو العلم الذي يدرس البناء الاجتماعي والتفاعلات والمؤسسات داخل المجتمع.' },
+          { q: 'يُعد العالم العربي عبد الرحمن بن خلدون من أوائل المؤسسين لعلم العمران البشري (الاجتماع).', options: ['صحيح', 'خطأ'], correct: 0, explain: 'وضع ابن خلدون في مقدمته أسس دراسة العمران البشري وتطور المجتمعات.' },
+          { q: 'من أمثلة المؤسسات الاجتماعية الأساسية في أي مجتمع:', options: ['الأسرة والتعليم والاقتصاد', 'المعادن والصخور', 'الغلاف الجوي', 'المحيطات'], correct: 0, explain: 'المؤسسات الاجتماعية هي النظم المنظمة لحياة الأفراد مثل الأسرة والمدرسة والاقتصاد.' }
+        ]
+      },
+      {
+        id: 'exam-social-stats-ch1',
+        subjectId: 'social-stats',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: مقاييس النزعة المركزية والعينات',
+        questions: [
+          { q: 'المتوسط الحسابي لمجموعة القيم (4، 6، 8) هو:', options: ['6', '4', '8', '18'], correct: 0, explain: 'المتوسط الحسابي = مجموع القيم ÷ عددها = (4 + 6 + 8) ÷ 3 = 6.' },
+          { q: 'القيمة الأكثر تكراراً في مجموعة من البيانات تُسمى:', options: ['المنوال', 'المدى', 'العينة العشوائية', 'الانحراف'], correct: 0, explain: 'المنوال (Mode) هو القيمة التي تتكرر أكثر من غيرها في البيانات.' },
+          { q: 'تُستخدم "العينة" في البحث الاجتماعي لتمثيل المجتمع الأصلي عندما يصعب دراسة جميع أفراده.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'العينة توفر الوقت والجهد وتسمح بتعميم النتائج إذا اختيرت بطريقة علمية سليمة.' }
+        ]
+      },
+      {
+        id: 'exam-arab-society-ch1',
+        subjectId: 'arab-society',
+        chapter: 'الفصل الأول',
+        title: 'الفصل الأول: المقومات الثقافية والتحولات المعاصرة',
+        questions: [
+          { q: 'من أبرز المقومات الثقافية المشتركة التي تجمع المجتمع العربي:', options: ['اللغة العربية والتاريخ المشترك', 'المناخ القطبي البارد', 'استخدام عملة واحدة فقط', 'العزلة الجغرافية التامة'], correct: 0, explain: 'تمثل اللغة العربية والتاريخ والتراث الثقافي أبرز الروابط المشتركة بين المجتمعات العربية.' },
+          { q: 'ساهمت التحولات الرقمية ووسائل التواصل في تغيير أنماط التفاعل الاجتماعي داخل المجتمع العربي المعاصر.', options: ['صحيح', 'خطأ'], correct: 0, explain: 'أثرت التكنولوجيا الحديثة بشكل مباشر في التواصل والتعليم والعمل والثقافة اليومية.' }
+        ]
+      },
+      {
+        id: 'exam-euro-lang-unit1',
+        subjectId: 'euro-lang',
+        chapter: 'الوحدة الأولى',
+        title: 'لغة أوروبية — الوحدة الأولى: Social / Professional Life (شامل)',
+        questions: [
+          { q: 'Which verb collocates correctly with "a musical instrument"?', options: ['play', 'do', 'spend', 'eat'], correct: 0, explain: 'الفعل play يأتي مع الرياضة والآلات الموسيقية والألعاب (play a musical instrument).' },
+          { q: 'We usually ______ a barbecue at the weekend.', options: ['have', 'go', 'play', 'lend'], correct: 0, explain: 'المتلازمة الصحيحة هي have a barbecue (يقيم حفل شواء).' },
+          { q: 'What does "Voluntary work" mean?', options: ['Work done by choice without pay', 'Work forced by a manager for high pay', 'An unexpected gift from a friend', 'Sleeping at least 7 hours'], correct: 0, explain: 'Voluntary تعني تطوعي، أي عمل يتم باختيارك وبدون أجر.' },
+          { q: 'A "Habit" is:', options: ['A usual way of behaving done regularly', 'A sudden wall of snow', 'A chance to do something once', 'A feeling of danger'], correct: 0, explain: 'Habit تعني عادة أو طريقة معتادة في التصرف بانتظام.' },
+          { q: 'Which sentence asks a correct Subject Question (سؤال عن الفاعل)?', options: ['Who exercises every day?', 'Who does exercise every day?', 'Who did exercises every day?', 'Who do exercise every day?'], correct: 0, explain: 'في سؤال الفاعل بـ Who أو What لا نستخدم do/does/did ويبقى ترتيب الجملة كما هو.' },
+          { q: 'Why ______ he left the office early?', options: ['has', 'does', 'did', 'do'], correct: 0, explain: 'مع الفعل المساعد has في الأزمنة التامة نستخدم has مباشرة ولا نستخدم does/did.' },
+          { q: 'She ______ go to school yesterday because she was tired.', options: ["didn't", "didn't went", "doesn't", "wasn't"], correct: 0, explain: 'في نفي الماضي البسيط نستخدم didn’t وبعدها الفعل في المصدر (go) بدون إضافات.' },
+          { q: 'Choose the correct past form of "study":', options: ['studied', 'studyed', 'studdied', 'studying'], correct: 0, explain: 'إذا انتهى الفعل بحرف ساكن + y نحذف y ونضيف ied (study → studied).' },
+          { q: 'It was raining, ______ we stayed at home.', options: ['so', 'but', 'which', 'because of'], correct: 0, explain: 'نستخدم so لربط السبب بالنتيجة (لذلك)، بينما but للتناقض.' },
+          { q: 'She studied hard, ______ she didn’t pass the exam.', options: ['but', 'so', 'and', 'then'], correct: 0, explain: 'نستخدم but (لكن) للربط بين فكرتين متناقضتين.' },
+          { q: 'What does "Borrow money" mean?', options: ['To take money with the intention of returning it later', 'To give money permanently as a gift', 'To spend money on clothes', 'To earn a high salary'], correct: 0, explain: 'Borrow تعني يستلف مؤقتاً ليردها لاحقاً، بينما lend تعني يُقرض.' },
+          { q: 'Which question word is used for a choice between specific options?', options: ['Which', 'What', 'When', 'How often'], correct: 0, explain: 'نستخدم Which للاختيار بين خيارات محددة، أما What فللسؤال العام.' }
+        ]
+      },
+      {
+        id: 'exam-euro-lang-unit2',
+        subjectId: 'euro-lang',
+        chapter: 'الوحدة الثانية',
+        title: 'لغة أوروبية — الوحدة الثانية: Work-Life Balance (شامل)',
+        questions: [
+          { q: 'Look! The children ______ in the garden right now.', options: ['are playing', 'play', 'played', 'playing'], correct: 0, explain: 'مع كلمة Look أو حدث يقع الآن نستخدم المضارع المستمر (am/is/are + verb-ing).' },
+          { q: 'I ______ in Cairo this week because of a temporary project.', options: ['am working', 'work', 'worked', 'works'], correct: 0, explain: 'نستخدم المضارع المستمر للتعبير عن وضع مؤقت (temporary) مثل this week.' },
+          { q: 'Choose the correct -ing form of the verb "tie":', options: ['tying', 'tieing', 'tyeing', 'tiing'], correct: 0, explain: 'الأفعال المنتهية بـ (ie) مثل die/lie/tie تتحول إلى (y) قبل إضافة ing.' },
+          { q: 'Choose the correct -ing form of the verb "swim":', options: ['swimming', 'swiming', 'swimmng', 'swimeing'], correct: 0, explain: 'في الأفعال القصيرة المنتهية بساكن قبله متحرك (CVC) نضاعف الحرف الأخير (swim → swimming).' },
+          { q: 'Who is a "Personal Trainer"?', options: ['A person who helps clients improve their physical fitness safely', 'A person who designs clothes and accessories', 'A person who flies a commercial aircraft', 'A specialist who gives advice on computer systems'], correct: 0, explain: 'Personal Trainer هو المدرب البدني الشخصي لتحسين اللياقة بأمان.' },
+          { q: 'What does "Retail" mean?', options: ['Selling goods directly to the public', 'Flying in bad weather', 'Attending business meetings', 'Rescuing climbers in trouble'], correct: 0, explain: 'Retail تعني قطاع التجزئة أو البيع المباشر للجمهور.' },
+          { q: 'In "The Mountain Rescuers", what does Hartmann say is the best thing about the job?', options: ['Saving lives is its own reward', 'Getting long holidays', 'Receiving big tips from climbers', 'Working in a warm office'], correct: 0, explain: 'قال هارتمان إن إنقاذ الأرواح هو مكافأة بحد ذاته (Saving lives is its own reward).' },
+          { q: 'Why do the mountain rescuers sometimes get angry with climbers?', options: ['Because climbers risk their lives by venturing unprepared', 'Because climbers don’t pay them', 'Because climbers fly helicopters', 'Because climbers stay calm in emergencies'], correct: 0, explain: 'يغضب المنقذون لأن المتسلقين يخاطرون بحياتهم بالخروج بدون استعداد.' },
+          { q: 'According to Schmidt, what do rescued people hardly ever do?', options: ['Say thank you', 'Panic on the mountain', 'Call emergency services', 'Ski down the mountain'], correct: 0, explain: 'ذكر شميت أن الأشخاص الذين يتم إنقاذهم نادراً ما يقولون شكراً (hardly ever say thank you).' },
+          { q: 'What is an "Avalanche"?', options: ['A sudden wall of snow', 'A dangerous computer virus', 'A routine business meeting', 'A type of musical instrument'], correct: 0, explain: 'Avalanche تعني انهيار جليدي (جدار مفاجئ من الثلج).' },
+          { q: 'Teachers often have to ______ problems in class.', options: ['deal with', 'report to', 'fly', 'tie'], correct: 0, explain: 'الفعل المركب deal with يعني يتعامل مع (مشاكل أو عملاء).' },
+          { q: 'A typical day for me involves ______ meetings.', options: ['attending', 'attend', 'attended', 'to attending'], correct: 0, explain: 'الفعل involves يأتي بعده الفعل مضافاً له (ing) مثل attending.' }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       4. الملخصات المرفوعة لكل مادة (مادة ← قائمة الملخصات ← قراءة)
+       ============================================================ */
+    const SUMMARIES = (window.ANGEZNY_SUMMARIES && Object.keys(window.ANGEZNY_SUMMARIES).length) ? window.ANGEZNY_SUMMARIES : {
+  'modern-philosophy': [
+    { id: 'sum-mp-1', title: 'ملخص الفصل الأول: نشأة الفلسفة الحديثة', isFinal: false, fileUrl: '', points: ['تحولت الفلسفة الحديثة من الاعتماد على التقليد إلى الاعتماد على العقل والمنهج العلمي.', 'ديكارت قدّم الشك المنهجي للوصول إلى يقين "أنا أفكر إذن أنا موجود".', 'انقسمت اتجاهات المعرفة بين العقلانية (العقل مصدر المعرفة) والتجريبية (الحواس والتجربة).'] },
+    { id: 'sum-mp-2', title: 'ملخص الفصل الثاني: العقلانية والتجريبية', isFinal: false, fileUrl: '', points: ['العقلانية ترى أن العقل يمتلك أفكاراً فطرية تقود إلى الحقيقة.', 'التجريبية تؤكد أن الحواس والخبرة اليومية هما أساس المعرفة البشرية.'] }
+  ],
+  'social-psych': [
+    { id: 'sum-sp-1', title: 'ملخص الفصل الأول: مفهوم علم النفس الاجتماعي', isFinal: false, fileUrl: '', points: ['يدرس كيف تؤثر الجماعة والمواقف الاجتماعية على سلوك وأفكار الفرد.', 'التنشئة الاجتماعية هي العملية المستمرة لاكتساب قيم وعادات المجتمع.', 'الاتجاهات النفسية تتكون من ثلاث مكونات: معرفي (أفكار)، وجداني (مشاعر)، وسلوكي (تصرف).'] }
+  ],
+  'soc-ai': [
+    { id: 'sum-sa-1', title: 'ملخص الفصل الأول: الذكاء الاصطناعي والمجتمع', isFinal: false, fileUrl: '', points: ['يركز على أثر الخوارزميات والأتمتة على سوق العمل والخصوصية الرقمية.', 'التحيز الخوارزمي يحدث عند تدريب الأنظمة على بيانات غير متوازنة أو منحازة.', 'الفجوة الرقمية تعكس التفاوت في الوصول إلى التكنولوجيا والمهارات الحديثة بين فئات المجتمع.'] }
+  ],
+  'euro-lang': [
+    {
+      id: 'sum-el-unit1',
+      title: 'لغة أوروبية — ملخص الوحدة الأولى: Social / Professional Life (EUR110)',
+      isFinal: false,
+      fileUrl: './euro-unit1.pdf',
+      fileName: 'ملخص يونت 1.pdf (euro-unit1.pdf)',
+      points: [
+        'متلازمات الأفعال (Collocations): play (a sport / musical instrument / games) • spend (time with family / money) • eat (out / good food) • have (time off / a barbecue / a party) • go (shopping / on holiday / for a walk / out).',
+        'أسرار السعادة السبعة (The 7 Secrets): 1. Prioritize Rest (7 ساعات نوم على الأقل) • 2. Move in Nature (المشي ينشط العقل) • 3. Cultivate Curiosity (الفضول يؤدي للرضا) • 4. Give Generously (العمل التطوعي بدون أجر) • 5. Connect Deeply (شبكة العلاقات تطيل العمر) • 6. Practice Mindfulness (استمتع باللحظة) • 7. Share Your Smile (الابتسامة تذكر بأوقات سعيدة).',
+        'أهم كلمات القراءة: Habit (عادة) • Unexpected (غير متوقع) • Voluntary (تطوعي بدون أجر) • Curious (فضولي/شغوف بالتعلم) • Satisfaction (رضا وسرور) • Opportunity (فرصة).',
+        'تكوين السؤال (Yes/No & Wh-): مع do/does/did نستخدم الفعل في المصدر (Base Verb). مع Verb to Be (am/is/are/was/were) أو الأفعال الناقصة (can/will/must) أو الأزمنة التامة (have/has) نعكس الفاعل والفعل ولا نستخدم do/does/did أبداً.',
+        'سؤال الفاعل (Subject Question): عند السؤال عن الفاعل بـ Who أو What لا نستخدم do/does/did (مثال: Who exercises every day?).',
+        'الماضي البسيط (Past Simple): للأحداث المنتهية في الماضي (yesterday / last / ago / in 2020). المنتظم نضيف ed (أو d / ied / مضاعفة الساكن في CVC)، وفي النفي والسؤال نستخدم didn’t / did + الفعل في المصدر.',
+        'الروابط والمحادثة: so للنتيجة (Cause → Result) و but للتناقض (Contrast) • تعبيرات مهمة: borrow money (يستلف) مقابل lend money (يُقرض) • invite someone to.'
+      ]
+    },
+    {
+      id: 'sum-el-unit2',
+      title: 'لغة أوروبية — ملخص الوحدة الثانية: Work-Life Balance (التوازن بين العمل والحياة)',
+      isFinal: false,
+      fileUrl: './euro-unit2.pdf',
+      fileName: 'ملخص يونت 2.pdf (euro-unit2.pdf)',
+      points: [
+        'المضارع المستمر (Present Continuous): يتكون من (am/is/are + verb-ing) ويُستخدم لحدث يقع الآن (right now / at the moment / Look!) أو وضع مؤقت (this week / this month)، بخلاف المضارع البسيط للوضع الدائم.',
+        'قواعد إضافة (-ing): الأفعال القصيرة (حرف ساكن قبله متحرك) نضاعف الحرف الأخير (run → running، sit → sitting، swim → swimming، stop → stopping). المنتهي بـ (ie) يتحول إلى (y + ing) مثل (die → dying، lie → lying، tie → tying).',
+        'أهم الوظائف: Fashion Designer (مصمم أزياء) • Personal Trainer (مدرب بدني) • Rescue Worker (عامل إنقاذ) • Pilot (طيار) • Retail (البيع المباشر للجمهور) • IT Consultant (مستشار تكنولوجيا المعلومات) • Sales Rep (مندوب مبيعات).',
+        'قصة القراءة (The Mountain Rescuers): الفريق بقيادة Martin Schmidt (طيار) و Klaus Hartmann (مسعف). أكبر المخاطر: الطقس السيئ (bad weather) والانهيار الجليدي (avalanche = جدار ثلجي مفاجئ). المشكلة: المتسلقون يخرجون بدون استعداد ويصابون بالذعر (panic). المكافأة: إنقاذ الأرواح بحد ذاته ونادراً ما يقول الناجون شكراً.',
+        'تعبيرات الخطر والعمل: Emergency (طوارئ) • be in serious danger (في خطر شديد) • Skier (متزلج) • أفعال العمل: deal with (يتعامل مع) • manage/organize (يدير/ينظم) • prepare (يجهز) • report to (يقدم تقريراً إلى) • get a good salary • لاحظ: involves + verb-ing (مثال: involves attending meetings).'
+      ]
+    }
+  ],
+  'social-stats': [
+    { id: 'sum-ss-1', title: 'ملخص الفصل الأول: مقاييس النزعة المركزية', isFinal: false, fileUrl: '', points: ['المتوسط الحسابي: مجموع القيم مقسوماً على عددها.', 'الوسيط: القيمة التي تتوسط البيانات بعد ترتيبها تصاعدياً أو تنازلياً.', 'المنوال: القيمة الأكثر تكراراً في مجموعة البيانات.'] }
+  ],
+  'arab-society': [
+    { id: 'sum-as-1', title: 'ملخص الفصل الأول: خصائص المجتمع العربي المعاصر', isFinal: false, fileUrl: '', points: ['يجمع بين الروابط الثقافية المشتركة (اللغة والتاريخ) والتنوع الجغرافي والاجتماعي.', 'يشهد تحولات متسارعة في التعليم والتحضر والعمل بفعل التكنولوجيا والعولمة.', 'تُعد الأسرة والشباب والتعليم من أهم محاور دراسة التغير الاجتماعي العربي.'] }
+  ],
+  'ict': [
+    { id: 'sum-ict-1', title: 'ملخص الفصل الأول: أساسيات تكنولوجيا المعلومات (ICT)', isFinal: false, fileUrl: '', points: ['تشمل مكونات الحاسب (Hardware & Software) والشبكات والإنترنت.', 'التخزين السحابي مثل Google Drive يتيح حفظ ومشاركة الملفات بسهولة من أي جهاز.', 'الأمن السيبراني يعتمد على كلمات مرور قوية واستخدام مواقع مشفرة (HTTPS).'] }
+  ],
+  'intro-soc': [
+    { id: 'sum-is-1', title: 'ملخص الفصل الأول: نشأة وموضوع علم الاجتماع', isFinal: false, fileUrl: '', points: ['يدرس علم الاجتماع البناء الاجتماعي، التفاعل، التغير الاجتماعي، والمؤسسات.', 'أسهم ابن خلدون في تأسيس "علم العمران البشري" قبل ظهور المصطلح الحديث.', 'من أبرز المؤسسات الاجتماعية: الأسرة، النظام التعليمي، والنظام الاقتصادي.'] }
+  ]
 };
-​/* ============================================================
-5. طبقة التخزين الآمنة
-============================================================ /
-const memoryFallback = {};
-const SafeStorage = {
-get(key, fallback) {
-try {
-const raw = window.localStorage.getItem(key);
-return raw ? JSON.parse(raw) : fallback;
-} catch (e) {
-return key in memoryFallback ? memoryFallback[key] : fallback;
-}
-},
-set(key, value) {
-memoryFallback[key] = value;
-try {
-window.localStorage.setItem(key, JSON.stringify(value));
-} catch (e) {
-/ In-memory fallback already saved */
-}
-}
-};
-​/* ============================================================
-6. حالة التطبيق (App State)
-============================================================ */
-const state = {
-authMode: 'register',
-user: SafeStorage.get('angezny_phone_user', null),
-activeTab: 'exams',
-theme: SafeStorage.get('angezny_theme', 'light'),
-logoIndex: 0,
-// Exams drill-down: null -> subjects list, subjectId -> chapters page
-selectedExamSubjectId: null,
-activeExam: null,
-examMode: 'instant', // 'instant' | 'official'
-timerSecondsLeft: 50 * 60,
-timerIntervalId: null,
-examStep: 0,
-examAnswers: {},
-toastedQuestions: {},
-correctToastIndex: 0,
-examSubmittedResult: null,
-reviewMode: false,
-reviewOnlyWrong: false,
-// Summaries drill-down: null -> subjects list, subjectId -> uploaded summaries list, activeSummaryId -> reader
-selectedSummarySubjectId: null,
-activeSummaryId: null
-};
-​const SECTION_TITLES = {
-exams: 'المواد والامتحانات',
-summaries: 'الملخصات الدراسية',
-books: 'الكتب الدراسية',
-grades: 'تقديراتك',
-developer: 'المطور'
-};
-​/* ============================================================
-7. دوال مساعدة (UI, Logo, Dua, Copy, Toasts)
-============================================================ */
-function stopExamTimer() {
-if (state.timerIntervalId) {
-clearInterval(state.timerIntervalId);
-state.timerIntervalId = null;
-}
-}
-​function formatTimer(totalSec) {
-const safe = Math.max(0, totalSec);
-const mins = Math.floor(safe / 60);
-const secs = safe % 60;
-return ${String(mins).padStart(2, &#39;0&#39;)}:${String(secs).padStart(2, &#39;0&#39;)};
-}
-​function startOfficialTimer() {
-stopExamTimer();
-state.timerSecondsLeft = 50 * 60;
-state.timerIntervalId = setInterval(() => {
-state.timerSecondsLeft -= 1;
-const badge = document.getElementById('official-timer-badge');
-if (badge) {
-badge.textContent = ⏱ ${formatTimer(state.timerSecondsLeft)};
-if (state.timerSecondsLeft <= 300) {
-badge.className = 'px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 font-display font-black text-sm whitespace-nowrap';
-} else if (state.timerSecondsLeft <= 600) {
-badge.className = 'px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 font-display font-black text-sm whitespace-nowrap';
-}
-}
-if (state.timerSecondsLeft <= 0) {
-stopExamTimer();
-showToast('انتهى وقت الامتحان الرسمي (50 دقيقة) — تم تسليم إجاباتك تلقائياً!', 'error');
-finalizeCurrentExam();
-}
-}, 1000);
-}
-​function getSubject(id) {
-return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
-}
-​function showToast(msg, type = 'info') {
-const container = document.getElementById('toast-container');
-const el = document.createElement('div');
-const colors = type === 'success'
-? 'bg-sage-600 text-white'
-: type === 'celebrate'
-? 'bg-calm-700 text-white border border-amber-300/60'
-: type === 'error'
-? 'bg-rose-700 text-white'
-: 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900';
-el.className = ${colors} px-4 py-3 rounded-2xl shadow-lg text-xs font-bold fade-in;
-el.textContent = msg;
-container.appendChild(el);
-setTimeout(() => { el.remove(); }, 3000);
-}
-​function showNextCorrectToast() {
-const msg = CORRECT_ANSWER_TOASTS[state.correctToastIndex % CORRECT_ANSWER_TOASTS.length];
-state.correctToastIndex += 1;
-showToast(msg, 'celebrate');
-}
-​function openSalawatPopup() {
-document.getElementById('salawat-overlay').classList.remove('hidden');
-}
-​function closeSalawatPopup() {
-document.getElementById('salawat-overlay').classList.add('hidden');
-}
-​function openDuaModal(kind) {
-const badge = document.getElementById('dua-badge');
-const title = document.getElementById('dua-title');
-const text = document.getElementById('dua-text');
-if (kind === 'start') {
-badge.textContent = 'قبل ما تبدأ المذاكرة';
-title.textContent = 'دعاء المذاكرة';
-text.textContent = DUA_START_STUDY;
-} else {
-badge.textContent = 'بعد الانتهاء من الملف';
-title.textContent = 'دعاء الانتهاء من المذاكرة';
-text.textContent = DUA_END_STUDY;
-}
-document.getElementById('dua-overlay').classList.remove('hidden');
-}
-​function closeDuaModal() {
-document.getElementById('dua-overlay').classList.add('hidden');
-}
-​function openDrawer() {
-document.getElementById('drawer-overlay').classList.remove('hidden');
-}
-​function closeDrawer() {
-document.getElementById('drawer-overlay').classList.add('h
+
+    /* ============================================================
+       5. طبقة التخزين الآمنة
+       ============================================================ */
+    const memoryFallback = {};
+    const SafeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return key in memoryFallback ? memoryFallback[key] : fallback;
+        }
+      },
+      set(key, value) {
+        memoryFallback[key] = value;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          /* In-memory fallback already saved */
+        }
+      }
+    };
+
+    /* ============================================================
+       6. حالة التطبيق (App State)
+       ============================================================ */
+    const state = {
+      authMode: 'register',
+      user: SafeStorage.get('angezny_phone_user', null),
+      activeTab: 'exams',
+      theme: SafeStorage.get('angezny_theme', 'light'),
+      logoIndex: 0,
+      // Exams drill-down: null -> subjects list, subjectId -> chapters page
+      selectedExamSubjectId: null,
+      activeExam: null,
+      examMode: 'instant', // 'instant' | 'official'
+      timerSecondsLeft: 50 * 60,
+      timerIntervalId: null,
+      examStep: 0,
+      examAnswers: {},
+      toastedQuestions: {},
+      correctToastIndex: 0,
+      examSubmittedResult: null,
+      reviewMode: false,
+      reviewOnlyWrong: false,
+      // Summaries drill-down: null -> subjects list, subjectId -> uploaded summaries list, activeSummaryId -> reader
+      selectedSummarySubjectId: null,
+      activeSummaryId: null
+    };
+
+    const SECTION_TITLES = {
+      exams: 'المواد والامتحانات',
+      summaries: 'الملخصات الدراسية',
+      books: 'الكتب الدراسية',
+      grades: 'تقديراتك',
+      developer: 'المطور'
+    };
+
+    /* ============================================================
+       7. دوال مساعدة (UI, Logo, Dua, Copy, Toasts)
+       ============================================================ */
+    function stopExamTimer() {
+      if (state.timerIntervalId) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function formatTimer(totalSec) {
+      const safe = Math.max(0, totalSec);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startOfficialTimer() {
+      stopExamTimer();
+      state.timerSecondsLeft = 50 * 60;
+      state.timerIntervalId = setInterval(() => {
+        state.timerSecondsLeft -= 1;
+        const badge = document.getElementById('official-timer-badge');
+        if (badge) {
+          badge.textContent = `⏱ ${formatTimer(state.timerSecondsLeft)}`;
+          if (state.timerSecondsLeft <= 300) {
+            badge.className = 'px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 font-display font-black text-sm whitespace-nowrap';
+          } else if (state.timerSecondsLeft <= 600) {
+            badge.className = 'px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 font-display font-black text-sm whitespace-nowrap';
+          }
+        }
+        if (state.timerSecondsLeft <= 0) {
+          stopExamTimer();
+          showToast('انتهى وقت الامتحان الرسمي (50 دقيقة) — تم تسليم إجاباتك تلقائياً!', 'error');
+          finalizeCurrentExam();
+        }
+      }, 1000);
+    }
+
+    function getSubject(id) {
+      return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-sage-600 text-white'
+        : type === 'celebrate'
+          ? 'bg-calm-700 text-white border border-amber-300/60'
+          : type === 'error'
+            ? 'bg-rose-700 text-white'
+            : 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900';
+      el.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs font-bold fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3000);
+    }
+
+    function showNextCorrectToast() {
+      const msg = CORRECT_ANSWER_TOASTS[state.correctToastIndex % CORRECT_ANSWER_TOASTS.length];
+      state.correctToastIndex += 1;
+      showToast(msg, 'celebrate');
+    }
+
+    function openSalawatPopup() {
+      document.getElementById('salawat-overlay').classList.remove('hidden');
+    }
+
+    function closeSalawatPopup() {
+      document.getElementById('salawat-overlay').classList.add('hidden');
+    }
+
+    function openDuaModal(kind) {
+      const badge = document.getElementById('dua-badge');
+      const title = document.getElementById('dua-title');
+      const text = document.getElementById('dua-text');
+      if (kind === 'start') {
+        badge.textContent = 'قبل ما تبدأ المذاكرة';
+        title.textContent = 'دعاء المذاكرة';
+        text.textContent = DUA_START_STUDY;
+      } else {
+        badge.textContent = 'بعد الانتهاء من الملف';
+        title.textContent = 'دعاء الانتهاء من المذاكرة';
+        text.textContent = DUA_END_STUDY;
+      }
+      document.getElementById('dua-overlay').classList.remove('hidden');
+    }
+
+    function closeDuaModal() {
+      document.getElementById('dua-overlay').classList.add('hidden');
+    }
+
+    function openDrawer() {
+      document.getElementById('drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.add('hidden');
+    }
+
+    function openModal(title, bodyHtml, actionsHtml = '') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-actions').innerHTML = actionsHtml;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function applyVerifiedLogo(url) {
+      if (!url) return;
+      document.querySelectorAll('.logo-slot').forEach(slot => {
+        slot.textContent = '';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'شعار منصة أنجزني';
+        img.className = 'w-full h-full object-cover';
+        slot.appendChild(img);
+      });
+      const fav = document.getElementById('site-favicon');
+      if (fav) fav.href = url;
+    }
+
+    function probeImage(url) {
+      return new Promise(resolve => {
+        const testImg = new Image();
+        testImg.onload = () => resolve(url);
+        testImg.onerror = () => resolve(null);
+        testImg.src = url;
+      });
+    }
+
+    async function renderLogoSlots() {
+      // 1. Try auto-discovering exact image filename from GitHub repo first (handles spaces & hidden characters)
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/`);
+        if (res.ok) {
+          const files = await res.json();
+          if (Array.isArray(files)) {
+            const imgFile = files.find(f => f && f.type === 'file' && /\.(png|jpe?g|webp|svg)$/i.test(f.name));
+            if (imgFile && imgFile.download_url) {
+              const verified = await probeImage(imgFile.download_url);
+              if (verified) {
+                applyVerifiedLogo(verified);
+                return;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        /* Fallback to local relative candidates below */
+      }
+
+      // 2. Fallback to relative filenames in the same folder
+      for (const candidate of LOGO_CANDIDATES) {
+        const ok = await probeImage(candidate);
+        if (ok) {
+          applyVerifiedLogo(ok);
+          return;
+        }
+      }
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('تم نسخ رقم الواتساب بنجاح!', 'success');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رقم الواتساب بنجاح!', 'success');
+      } catch (e) {
+        showToast('الرقم: ' + text);
+      }
+      ta.remove();
+    }
+
+    function applyTheme() {
+      if (state.theme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      SafeStorage.set('angezny_theme', state.theme);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    }
+
+    function getUserResults(phone) {
+      const all = SafeStorage.get('angezny_results_v2', {});
+      return all[phone] || [];
+    }
+
+    function saveUserResult(phone, resultObj) {
+      const all = SafeStorage.get('angezny_results_v2', {});
+      if (!all[phone]) all[phone] = [];
+      all[phone].unshift(resultObj);
+      SafeStorage.set('angezny_results_v2', all);
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ============================================================
+       8. نظام التسجيل والدخول (برقم التليفون + الاسم + المستوى)
+       ============================================================ */
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      const regBtn = document.getElementById('mode-register-btn');
+      const loginBtn = document.getElementById('mode-login-btn');
+      const regFields = document.getElementById('register-fields');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+
+      if (mode === 'register') {
+        regBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-surface dark:bg-night-card text-calm-700 dark:text-teal-300 shadow-sm transition';
+        loginBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 transition';
+        regFields.classList.remove('hidden');
+        submitBtn.textContent = 'تسجيل والدخول للمنصة';
+      } else {
+        loginBtn.className = 'py-2.5 rounded-xl text-sm font-bold bg-surface dark:bg-night-card text-calm-700 dark:text-teal-300 shadow-sm transition';
+        regBtn.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 transition';
+        regFields.classList.add('hidden');
+        submitBtn.textContent = 'دخول برقم التليفون';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
+      const level = document.getElementById('auth-level').value;
+      const rawPhone = document.getElementById('auth-phone').value.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      const phone = rawPhone.replace(/[\s\-+()]/g, '');
+      const errEl = document.getElementById('auth-error');
+      const users = SafeStorage.get('angezny_phone_users', {});
+
+      if (!/^[0-9]{10,15}$/.test(phone)) {
+        errEl.textContent = 'من فضلك اكتب رقم تليفون صحيح (من 10 إلى 15 رقماً).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (state.authMode === 'register') {
+        if (!name) {
+          errEl.textContent = 'من فضلك اكتب اسم الطالب أولاً.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const userObj = { name, phone, level };
+        users[phone] = userObj;
+        SafeStorage.set('angezny_phone_users', users);
+        loginUser(userObj);
+        showToast(`أهلاً بك يا ${name} (${level}) في منصة أنجزني!`, 'success');
+      } else {
+        const found = users[phone];
+        if (!found) {
+          errEl.textContent = 'رقم التليفون غير مسجل بعد. اختر "تسجيل طالب جديد" وأدخل اسمك ومستواك.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        loginUser(found);
+        showToast(`مرحباً بعودتك يا ${found.name}`, 'success');
+      }
+    }
+
+    function loginDemo() {
+      const demo = { name: 'طالب تجريبي', phone: '01000000000', level: 'المستوى الأول' };
+      loginUser(demo);
+      showToast('تم الدخول بالحساب التجريبي — افتح القائمة من الـ 3 شرط على اليمين!', 'success');
+    }
+
+    function loginUser(user) {
+      state.user = user;
+      SafeStorage.set('angezny_phone_user', user);
+      renderShell();
+    }
+
+    function logoutUser() {
+      stopExamTimer();
+      state.user = null;
+      state.activeExam = null;
+      state.selectedExamSubjectId = null;
+      state.selectedSummarySubjectId = null;
+      state.activeSummaryId = null;
+      state.examSubmittedResult = null;
+      state.reviewMode = false;
+      SafeStorage.set('angezny_phone_user', null);
+      closeDrawer();
+      renderShell();
+      showToast('تم تسجيل الخروج بنجاح');
+    }
+
+    /* ============================================================
+       9. الهيكل الرئيسي والتنقل عبر القائمة الجانبية (3 شرط)
+       ============================================================ */
+    function switchTab(tabName) {
+      stopExamTimer();
+      state.activeTab = tabName;
+      state.activeExam = null;
+      state.examSubmittedResult = null;
+      state.reviewMode = false;
+      state.selectedExamSubjectId = null;
+      state.selectedSummarySubjectId = null;
+      state.activeSummaryId = null;
+      closeDrawer();
+      renderShell();
+      if (tabName === 'summaries') {
+        openDuaModal('start');
+      }
+    }
+
+    function updateBannerStats() {
+      if (!state.user) return;
+      const results = getUserResults(state.user.phone);
+      const count = results.length;
+      const avg = count ? Math.round(results.reduce((s, r) => s + r.pct, 0) / count) : 0;
+      document.getElementById('banner-greeting').textContent = `أهلاً يا ${state.user.name} — ${state.user.level}`;
+      document.getElementById('banner-exams-count').textContent = String(count);
+      document.getElementById('banner-avg-score').textContent = `${avg}%`;
+    }
+
+    function renderShell() {
+      const authView = document.getElementById('auth-view');
+      const appView = document.getElementById('app-view');
+
+      if (!state.user) {
+        authView.classList.remove('hidden');
+        appView.classList.add('hidden');
+        return;
+      }
+
+      authView.classList.add('hidden');
+      appView.classList.remove('hidden');
+      document.getElementById('user-badge').textContent = `${state.user.name} • ${state.user.level}`;
+      document.getElementById('drawer-user-meta').textContent = `${state.user.name} • ${state.user.level}`;
+      document.getElementById('header-current-section').textContent = SECTION_TITLES[state.activeTab] || 'منصة أنجزني';
+      updateBannerStats();
+
+      const banner = document.getElementById('student-banner');
+      if (state.activeExam || state.activeSummaryId) banner.classList.add('hidden');
+      else banner.classList.remove('hidden');
+
+      document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        if (isActive) {
+          btn.classList.add('drawer-item-active');
+          btn.classList.remove('text-slate-700', 'dark:text-slate-200', 'hover:bg-slate-100', 'dark:hover:bg-night-soft');
+        } else {
+          btn.classList.remove('drawer-item-active');
+          btn.classList.add('text-slate-700', 'dark:text-slate-200', 'hover:bg-slate-100', 'dark:hover:bg-night-soft');
+        }
+      });
+
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const container = document.getElementById('tab-content');
+      if (state.activeTab === 'exams') {
+        if (state.activeExam) {
+          container.innerHTML = renderExamRunner();
+          bindExamRunnerEvents();
+        } else if (state.selectedExamSubjectId) {
+          container.innerHTML = renderExamChaptersPage();
+          bindExamChaptersEvents();
+        } else {
+          container.innerHTML = renderExamSubjectsPage();
+          bindExamSubjectsEvents();
+        }
+      } else if (state.activeTab === 'summaries') {
+        if (state.activeSummaryId) {
+          container.innerHTML = renderSummaryReaderPage();
+          bindSummaryReaderEvents();
+        } else if (state.selectedSummarySubjectId) {
+          container.innerHTML = renderSubjectSummariesListPage();
+          bindSubjectSummariesListEvents();
+        } else {
+          container.innerHTML = renderSummarySubjectsPage();
+          bindSummarySubjectsEvents();
+        }
+      } else if (state.activeTab === 'grades') {
+        container.innerHTML = renderGradesTab();
+        bindGradesEvents();
+      } else if (state.activeTab === 'books') {
+        container.innerHTML = renderBooksTab();
+        bindBooksEvents();
+      } else if (state.activeTab === 'developer') {
+        container.innerHTML = renderDeveloperTab();
+        bindDeveloperEvents();
+      }
+    }
+
+    /* ============================================================
+       10. خانة الامتحانات: (1) اختيار المادة ← (2) اختيار الفصل ← (3) الحل
+       ============================================================ */
+    function renderExamSubjectsPage() {
+      const cards = SUBJECTS.map(sub => {
+        const chaptersCount = EXAMS.filter(e => e.subjectId === sub.id).length;
+        return `
+          <button data-exam-sub="${sub.id}" type="button" class="exam-subject-card text-right bg-surface dark:bg-night-card border border-slate-200/90 dark:border-night-border border-t-4 ${sub.border} rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-md hover:border-calm-600 transition">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-3 ${sub.badge}">${chaptersCount} ${chaptersCount === 1 ? 'فصل متاح' : 'فصول متاحة'}</span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${sub.name}</h3>
+            </div>
+            <span class="text-xs font-bold text-calm-700 dark:text-teal-400">اضغط لاختيار الفصل والامتحان ←</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section class="fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">اختر المادة للامتحان</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">اضغط على أي مادة عشان تدخل تختار الفصل اللي عايز تمتحن فيه.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div>
+        </section>
+      `;
+    }
+
+    function bindExamSubjectsEvents() {
+      document.querySelectorAll('.exam-subject-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedExamSubjectId = btn.dataset.examSub;
+          renderActiveTab();
+        });
+      });
+    }
+
+    function renderExamChaptersPage() {
+      const sub = getSubject(state.selectedExamSubjectId);
+      const chapters = EXAMS.filter(e => e.subjectId === sub.id);
+
+      const cards = chapters.map(ex => `
+        <article class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-calm-700 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-2 ${sub.badge}">${ex.chapter}</span>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">${ex.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${ex.questions.length} أسئلة • اختر نظام الامتحان المناسب لك (فوري أو محاكاة رسمي 50 دقيقة)</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <button data-start-exam="${ex.id}" data-mode="instant" type="button" class="start-exam-btn px-4 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap transition">اختبار فوري</button>
+            <button data-start-exam="${ex.id}" data-mode="official" type="button" class="start-exam-btn px-4 py-2.5 rounded-xl border-2 border-sage-600 text-sage-700 dark:text-emerald-300 hover:bg-sage-50 dark:hover:bg-night-soft font-display font-bold text-xs sm:text-sm whitespace-nowrap transition">محاكاة الامتحان الرسمي (50 دقيقة ⏱)</button>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section class="fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-2 ${sub.badge}">${sub.name}</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">اختر الفصل المطلوب للامتحان</h2>
+            </div>
+            <button id="back-to-exam-subjects" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft">← رجوع لقائمة المواد</button>
+          </div>
+          <div class="space-y-4">${cards}</div>
+        </section>
+      `;
+    }
+
+    function bindExamChaptersEvents() {
+      document.getElementById('back-to-exam-subjects').addEventListener('click', () => {
+        state.selectedExamSubjectId = null;
+        renderActiveTab();
+      });
+      document.querySelectorAll('.start-exam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exam = EXAMS.find(e => e.id === btn.dataset.startExam);
+          if (!exam) return;
+          const mode = btn.dataset.mode || 'instant';
+          stopExamTimer();
+          state.activeExam = exam;
+          state.examMode = mode;
+          state.examStep = 0;
+          state.examAnswers = {};
+          state.toastedQuestions = {};
+          state.examSubmittedResult = null;
+          state.reviewMode = false;
+          state.reviewOnlyWrong = false;
+          if (mode === 'official') {
+            startOfficialTimer();
+            showToast('بدأ عداد الامتحان الرسمي (50 دقيقة) — بالتوفيق!', 'info');
+          }
+          renderShell();
+        });
+      });
+    }
+
+    function renderExamRunner() {
+      const exam = state.activeExam;
+      const sub = getSubject(exam.subjectId);
+
+      if (state.examSubmittedResult && state.reviewMode) {
+        const res = state.examSubmittedResult;
+        const items = exam.questions.map((q, idx) => {
+          const userAns = res.answers[idx];
+          const isCorrect = userAns === q.correct;
+          if (state.reviewOnlyWrong && isCorrect) return '';
+          const optsHtml = q.options.map((opt, oIdx) => {
+            let cls = 'border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft text-slate-700 dark:text-slate-300';
+            let tag = '';
+            if (oIdx === q.correct) {
+              cls = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+              tag = ' <span class="text-xs text-emerald-700 dark:text-emerald-400">(الإجابة الصحيحة ✓)</span>';
+            } else if (oIdx === userAns && !isCorrect) {
+              cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-bold';
+              tag = ' <span class="text-xs text-rose-700 dark:text-rose-400">(إجابتك ✗)</span>';
+            }
+            return `<div class="px-4 py-2.5 rounded-xl border ${cls} text-sm">${opt}${tag}</div>`;
+          }).join('');
+
+          return `
+            <div class="bg-surface dark:bg-night-card border ${isCorrect ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500">سؤال ${idx + 1} من ${exam.questions.length}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'}">${isCorrect ? 'إجابة صحيحة' : (userAns === undefined ? 'لم يتم الحل' : 'إجابة خاطئة')}</span>
+              </div>
+              <p class="font-bold text-slate-900 dark:text-white mb-3">${q.q}</p>
+              <div class="space-y-2 mb-3">${optsHtml}</div>
+              ${!isCorrect ? `
+                <div class="text-xs sm:text-sm bg-amber-50 dark:bg-amber-950/35 text-amber-950 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-xl px-4 py-3 leading-relaxed">
+                  <strong class="block mb-0.5 text-amber-900 dark:text-amber-300">تفسير بسيط للسؤال:</strong>
+                  ${q.explain}
+                </div>
+              ` : `
+                <div class="text-xs bg-emerald-50/70 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200 border border-emerald-200/70 dark:border-emerald-900/60 rounded-xl px-3.5 py-2">
+                  <strong>ممتاز:</strong> ${q.explain}
+                </div>
+              `}
+            </div>
+          `;
+        }).filter(Boolean);
+
+        const wrongCount = exam.questions.length - res.score;
+        return `
+          <section class="max-w-3xl mx-auto fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">مراجعة الإجابات والأخطاء</h2>
+                <p class="text-xs text-slate-500">${exam.title} • درجتك: ${res.score}/${res.total} (${res.pct}%)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggle-wrong-only-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${state.reviewOnlyWrong ? 'bg-rose-600 text-white border-rose-600' : 'border-slate-300 dark:border-night-border text-slate-700 dark:text-slate-200'}">
+                  ${state.reviewOnlyWrong ? 'عرض كل الأسئلة' : `عرض الأخطاء فقط (${wrongCount})`}
+                </button>
+                <button id="back-to-result-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-night-soft text-xs font-bold">العودة للنتيجة</button>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${items.length ? items.join('') : '<div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-6 text-center font-bold text-emerald-800 dark:text-emerald-300">ممتاز! لا توجد أي أخطاء في هذا الامتحان.</div>'}
+            </div>
+          </section>
+        `;
+      }
+
+      if (state.examSubmittedResult) {
+        const res = state.examSubmittedResult;
+        const fb = getScoreFeedbackMessage(res.pct);
+        return `
+          <section class="max-w-xl mx-auto bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl p-7 text-center shadow-lg fade-in">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-3 ${fb.cls}">${fb.badge}</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-calm-800 dark:text-teal-300 mb-2 leading-snug">${fb.msg}</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">${sub.name} — ${exam.title}</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="p-4 rounded-2xl bg-calm-50 dark:bg-night-soft border border-calm-100 dark:border-night-border">
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mb-1">الدرجة</span>
+                <span class="text-3xl font-display font-black text-calm-700 dark:text-teal-300">${res.score} / ${res.total}</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-sage-50 dark:bg-night-soft border border-sage-100 dark:border-night-border">
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mb-1">النسبة المئوية</span>
+                <span class="text-3xl font-display font-black text-sage-700 dark:text-emerald-300">${res.pct}%</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">تم حفظ النتيجة تلقائياً في خانة <strong>"تقديراتك"</strong>.</p>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="open-review-btn" type="button" class="flex-1 py-3 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm transition">رجوع ومراجعة الأخطاء</button>
+              <button id="retry-exam-btn" type="button" class="flex-1 py-3 rounded-xl border border-slate-300 dark:border-night-border text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft font-display font-bold text-sm transition">إعادة المحاولة</button>
+            </div>
+            <button id="exit-exam-btn" type="button" class="mt-4 text-xs font-bold text-slate-500 hover:text-calm-700 underline">العودة لفصول المادة</button>
+          </section>
+        `;
+      }
+
+      const q = exam.questions[state.examStep];
+      const chosen = state.examAnswers[state.examStep];
+      const progressPct = Math.round(((state.examStep + 1) / exam.questions.length) * 100);
+      const answeredCount = Object.keys(state.examAnswers).length;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const selected = chosen === idx;
+        return `
+          <button data-opt="${idx}" type="button" class="exam-opt-btn w-full text-right px-4 py-3.5 rounded-xl border text-sm font-semibold transition ${selected ? 'border-calm-700 bg-calm-50 dark:bg-teal-950/50 text-calm-900 dark:text-teal-200 ring-2 ring-calm-600/20' : 'border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft hover:border-calm-600 text-slate-800 dark:text-slate-200'}">
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section class="max-w-2xl mx-auto bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-t-4 ${sub.border} rounded-3xl p-6 shadow-md fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold mb-1 ${sub.badge}">${sub.name} • ${exam.chapter}</span>
+              <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold mb-1 mr-1 ${state.examMode === 'official' ? 'bg-sage-100 text-sage-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-calm-100 text-calm-800 dark:bg-teal-950/60 dark:text-teal-300'}">${state.examMode === 'official' ? 'محاكاة رسمي (50 دقيقة)' : 'اختبار فوري'}</span>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">${exam.title}</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              ${state.examMode === 'official' ? `<span id="official-timer-badge" dir="ltr" class="px-3 py-1.5 rounded-xl bg-calm-50 dark:bg-night-soft text-calm-800 dark:text-teal-200 border border-calm-100 dark:border-night-border font-display font-black text-sm whitespace-nowrap">⏱ ${formatTimer(state.timerSecondsLeft)}</span>` : ''}
+              <button id="exit-exam-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft">خروج</button>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+              <span>سؤال ${state.examStep + 1} من ${exam.questions.length}</span>
+              <span>تم حل ${answeredCount} من ${exam.questions.length}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200/70 dark:bg-night-soft overflow-hidden">
+              <div class="h-full bg-calm-700 dark:bg-teal-500 transition-all duration-200" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+
+          <p class="text-base font-bold text-slate-900 dark:text-white mb-4 leading-relaxed">${q.q}</p>
+          <div class="space-y-2.5 mb-6">${optionsHtml}</div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-night-border">
+            <button id="prev-q-btn" type="button" ${state.examStep === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-night-border text-sm font-bold disabled:opacity-40">السابق</button>
+            ${state.examStep < exam.questions.length - 1
+              ? `<button id="next-q-btn" type="button" class="px-5 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white text-sm font-bold">السؤال التالي</button>`
+              : `<button id="submit-exam-btn" type="button" class="px-6 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold">إنهاء الامتحان وعرض النتيجة</button>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function finalizeCurrentExam() {
+      if (!state.activeExam || state.examSubmittedResult) return;
+      stopExamTimer();
+      const exam = state.activeExam;
+      let score = 0;
+      exam.questions.forEach((q, idx) => {
+        if (state.examAnswers[idx] === q.correct) score += 1;
+      });
+      const total = exam.questions.length;
+      const pct = Math.round((score / total) * 100);
+      const resultObj = {
+        id: 'res-' + Date.now(),
+        examId: exam.id,
+        examTitle: exam.title,
+        subjectId: exam.subjectId,
+        modeLabel: state.examMode === 'official' ? 'محاكاة رسمي 50 د' : 'اختبار فوري',
+        score,
+        total,
+        pct,
+        answers: { ...state.examAnswers },
+        date: new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+      saveUserResult(state.user.phone, resultObj);
+      state.examSubmittedResult = resultObj;
+      state.reviewMode = false;
+      updateBannerStats();
+      renderActiveTab();
+    }
+
+    function bindExamRunnerEvents() {
+      const exitBtn = document.getElementById('exit-exam-btn');
+      if (exitBtn) {
+        exitBtn.addEventListener('click', () => {
+          stopExamTimer();
+          state.activeExam = null;
+          state.examSubmittedResult = null;
+          state.reviewMode = false;
+          renderShell();
+        });
+      }
+
+      document.querySelectorAll('.exam-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.opt);
+          const q = state.activeExam.questions[state.examStep];
+          state.examAnswers[state.examStep] = picked;
+          if (state.examMode === 'instant' && picked === q.correct && !state.toastedQuestions[state.examStep]) {
+            state.toastedQuestions[state.examStep] = true;
+            showNextCorrectToast();
+          }
+          renderActiveTab();
+        });
+      });
+
+      const prevBtn = document.getElementById('prev-q-btn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (state.examStep > 0) {
+            state.examStep -= 1;
+            renderActiveTab();
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById('next-q-btn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (state.examStep < state.activeExam.questions.length - 1) {
+            state.examStep += 1;
+            renderActiveTab();
+          }
+        });
+      }
+
+      const submitBtn = document.getElementById('submit-exam-btn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', finalizeCurrentExam);
+      }
+
+      const openReviewBtn = document.getElementById('open-review-btn');
+      if (openReviewBtn) {
+        openReviewBtn.addEventListener('click', () => {
+          state.reviewMode = true;
+          state.reviewOnlyWrong = false;
+          renderActiveTab();
+        });
+      }
+
+      const retryBtn = document.getElementById('retry-exam-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          stopExamTimer();
+          state.examStep = 0;
+          state.examAnswers = {};
+          state.toastedQuestions = {};
+          state.examSubmittedResult = null;
+          state.reviewMode = false;
+          if (state.examMode === 'official') startOfficialTimer();
+          renderActiveTab();
+        });
+      }
+
+      const backResBtn = document.getElementById('back-to-result-btn');
+      if (backResBtn) {
+        backResBtn.addEventListener('click', () => {
+          state.reviewMode = false;
+          renderActiveTab();
+        });
+      }
+
+      const wrongOnlyBtn = document.getElementById('toggle-wrong-only-btn');
+      if (wrongOnlyBtn) {
+        wrongOnlyBtn.addEventListener('click', () => {
+          state.reviewOnlyWrong = !state.reviewOnlyWrong;
+          renderActiveTab();
+        });
+      }
+    }
+
+    /* ============================================================
+       11. خانة الملخصات: (1) المواد ← (2) قائمة الملخصات ← (3) القراءة + دعاء الانتهاء
+       ============================================================ */
+    function renderSummarySubjectsPage() {
+      const cards = SUBJECTS.map(sub => {
+        const count = (SUMMARIES[sub.id] || []).length;
+        return `
+          <button data-sum-sub-card="${sub.id}" type="button" class="sum-subject-card text-right bg-surface dark:bg-night-card border border-slate-200/90 dark:border-night-border border-t-4 ${sub.border} rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-md hover:border-calm-600 transition">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-3 ${sub.badge}">${count} ${count === 1 ? 'ملخص مرفوع' : 'ملخصات مرفوعة'}</span>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${sub.name}</h3>
+            </div>
+            <span class="text-xs font-bold text-sage-700 dark:text-emerald-400">عرض الملخصات ←</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section class="fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">الملخصات الدراسية حسب المادة</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">اضغط على اسم المادة لتصفح الملخصات المرفوعة بداخلها.</p>
+            </div>
+            <button id="show-start-dua-btn" type="button" class="px-3.5 py-2 rounded-xl bg-sage-50 dark:bg-night-soft border border-sage-100 dark:border-night-border text-xs font-bold text-sage-700 dark:text-emerald-300">دعاء المذاكرة</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div>
+        </section>
+      `;
+    }
+
+    function bindSummarySubjectsEvents() {
+      document.getElementById('show-start-dua-btn').addEventListener('click', () => openDuaModal('start'));
+      document.querySelectorAll('.sum-subject-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSummarySubjectId = btn.dataset.sumSubCard;
+          state.activeSummaryId = null;
+          renderActiveTab();
+          openDuaModal('start');
+        });
+      });
+    }
+
+    function renderSubjectSummariesListPage() {
+      const sub = getSubject(state.selectedSummarySubjectId);
+      const list = SUMMARIES[sub.id] || [];
+
+      const items = list.map(item => `
+        <article class="bg-surface dark:bg-night-card border ${item.isFinal ? 'border-amber-400 dark:border-amber-700 border-r-4 border-r-amber-500' : 'border-slate-200 dark:border-night-border border-r-4 border-r-sage-600'} rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div>
+            ${item.isFinal ? '<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 text-[11px] font-extrabold mb-1.5">★ ملخص نهائي شامل</span>' : ''}
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">${item.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${item.points.length} نقاط مركزة • قابل للقراءة والتحميل</p>
+            ${item.fileUrl ? `<span class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-sage-50 dark:bg-night-soft border border-sage-100 dark:border-night-border text-[11px] font-bold text-sage-700 dark:text-emerald-300">📄 ملف PDF مرفق: ${item.fileName || item.fileUrl}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-open-sum="${item.id}" type="button" class="open-sum-btn px-4 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white text-xs font-bold whitespace-nowrap transition">قراءة أونلاين</button>
+            ${item.fileUrl
+              ? `<a href="${item.fileUrl}" download target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold whitespace-nowrap transition">تحميل PDF</a>`
+              : `<button data-dl-sum-id="${item.id}" type="button" class="dl-sum-list-btn px-4 py-2.5 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold hover:bg-slate-100 dark:hover:bg-night-soft whitespace-nowrap transition">تحميل</button>`
+            }
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section class="fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-2 ${sub.badge}">${sub.name}</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">الملخصات المرفوعة للمادة</h2>
+            </div>
+            <button id="back-to-sum-subjects" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft">← رجوع لقائمة المواد</button>
+          </div>
+          <div class="space-y-4">${items}</div>
+        </section>
+      `;
+    }
+
+    function bindSubjectSummariesListEvents() {
+      document.getElementById('back-to-sum-subjects').addEventListener('click', () => {
+        state.selectedSummarySubjectId = null;
+        renderActiveTab();
+      });
+      document.querySelectorAll('.open-sum-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSummaryId = btn.dataset.openSum;
+          renderShell();
+        });
+      });
+      document.querySelectorAll('.dl-sum-list-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = getSubject(state.selectedSummarySubjectId);
+          const item = (SUMMARIES[sub.id] || []).find(x => x.id === btn.dataset.dlSumId);
+          if (!item) return;
+          const dlLink = item.fileUrl || item.driveUrl;
+          if (dlLink) {
+            window.open(dlLink, '_blank', 'noopener,noreferrer');
+          } else {
+            const text = `منصة أنجزني — ${sub.name}\n${item.title}\n\n` + item.points.map((p, i) => `${i + 1}. ${p}`).join('\n');
+            downloadTextFile(`${item.id}.txt`, text);
+            showToast(`تم تحميل ${item.title}`, 'success');
+          }
+        });
+      });
+    }
+
+    function getOnlinePdfEmbedUrl(rawUrl) {
+      if (!rawUrl) return '';
+      if (rawUrl.includes('drive.google.com/file/d/')) {
+        return rawUrl.replace(/\/view.*$/, '/preview');
+      }
+      return rawUrl;
+    }
+
+    function renderSummaryReaderPage() {
+      const sub = getSubject(state.selectedSummarySubjectId);
+      const item = (SUMMARIES[sub.id] || []).find(x => x.id === state.activeSummaryId);
+      if (!item) return '';
+      const rawPdf = item.fileUrl || item.driveUrl || '';
+      const embedPdf = getOnlinePdfEmbedUrl(rawPdf);
+      const absPdfUrl = rawPdf && rawPdf.startsWith('./') && window.location.protocol.startsWith('http')
+        ? new URL(rawPdf, window.location.href).href
+        : rawPdf;
+      const gviewUrl = absPdfUrl && absPdfUrl.startsWith('http') && !absPdfUrl.includes('drive.google.com')
+        ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absPdfUrl)}`
+        : '';
+
+      return `
+        <section class="max-w-4xl mx-auto bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl p-5 sm:p-8 shadow-sm fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 dark:border-night-border">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-1.5 ${sub.badge}">${sub.name}</span>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">${item.title}</h2>
+            </div>
+            <button id="back-to-sum-list" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold hover:bg-slate-100 dark:hover:bg-night-soft">← رجوع للملخصات</button>
+          </div>
+
+          ${embedPdf ? `
+            <div class="mb-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-calm-700 dark:text-teal-300">📖 قراءة ملف الـ PDF أونلاين (${item.fileName || embedPdf})</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="${embedPdf}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white text-xs font-bold transition">فتح بملء الشاشة</a>
+                  ${gviewUrl ? `<a href="${gviewUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold hover:bg-slate-100 dark:hover:bg-night-soft transition">عارض الموبايل (Google Viewer)</a>` : ''}
+                </div>
+              </div>
+              <div class="w-full h-[68vh] min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 dark:border-night-border bg-paper dark:bg-night-soft">
+                <iframe src="${gviewUrl || embedPdf}" title="${item.title}" class="w-full h-full border-0"></iframe>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mb-8">
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mb-3">أهم النقاط المركزة للمراجعة السريعة:</h3>
+            <ul class="list-disc pr-5 space-y-2.5 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-loose">
+              ${item.points.map(pt => `<li>${pt}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-200 dark:border-night-border flex flex-col sm:flex-row gap-3">
+            <button id="finish-summary-btn" type="button" class="flex-1 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-sm transition">
+              أنهيت مذاكرة الملف (دعاء الانتهاء) ✓
+            </button>
+            ${rawPdf
+              ? `<a href="${rawPdf}" download class="py-3 px-5 rounded-2xl border border-slate-300 dark:border-night-border text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft font-display font-bold text-sm text-center transition">تحميل ملف PDF</a>`
+              : `<button id="reader-dl-sum-btn" type="button" class="py-3 px-5 rounded-2xl border border-slate-300 dark:border-night-border text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft font-display font-bold text-sm transition">تحميل الملخص</button>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function bindSummaryReaderEvents() {
+      document.getElementById('back-to-sum-list').addEventListener('click', () => {
+        state.activeSummaryId = null;
+        renderShell();
+      });
+      document.getElementById('finish-summary-btn').addEventListener('click', () => {
+        state.activeSummaryId = null;
+        renderShell();
+        openDuaModal('end');
+      });
+      const dlBtn = document.getElementById('reader-dl-sum-btn');
+      if (dlBtn) dlBtn.addEventListener('click', () => {
+        const sub = getSubject(state.selectedSummarySubjectId);
+        const item = (SUMMARIES[sub.id] || []).find(x => x.id === state.activeSummaryId);
+        if (!item) return;
+        const dlLink = item.fileUrl || item.driveUrl;
+        if (dlLink) {
+          window.open(dlLink, '_blank', 'noopener,noreferrer');
+          showToast(`جاري فتح وتحميل ${item.fileName || item.title}`, 'success');
+          return;
+        }
+        const text = `منصة أنجزني — ${sub.name}\n${item.title}\n\n` + item.points.map((p, i) => `${i + 1}. ${p}`).join('\n');
+        downloadTextFile(`${item.id}.txt`, text);
+        showToast(`تم تحميل ${item.title}`, 'success');
+      });
+    }
+
+    /* ============================================================
+       12. خانة تقديراتك
+       ============================================================ */
+    function renderGradesTab() {
+      const results = getUserResults(state.user.phone);
+      const count = results.length;
+      const avg = count ? Math.round(results.reduce((s, r) => s + r.pct, 0) / count) : 0;
+      const best = count ? Math.max(...results.map(r => r.pct)) : 0;
+
+      const rowsHtml = count
+        ? results.map(r => {
+            const sub = getSubject(r.subjectId);
+            const fb = getScoreFeedbackMessage(r.pct);
+            return `
+              <tr class="border-b border-slate-200/80 dark:border-night-border last:border-0">
+                <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white">${r.examTitle}${r.modeLabel ? `<span class="block text-[11px] font-semibold text-slate-500 mt-0.5">${r.modeLabel}</span>` : ''}</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ${sub.badge}">${sub.name}</span></td>
+                <td class="py-3.5 px-4 font-extrabold whitespace-nowrap">${r.score} / ${r.total}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${fb.cls}">${r.pct}% • ${fb.badge}</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">${r.date}</td>
+                <td class="py-3.5 px-4">
+                  <button data-review-res="${r.id}" type="button" class="review-past-btn px-3 py-1.5 rounded-xl bg-calm-50 dark:bg-night-soft text-calm-700 dark:text-teal-300 hover:bg-calm-100 text-xs font-bold whitespace-nowrap">مراجعة إجاباتي</button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : '';
+
+      return `
+        <section class="fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">تقديراتك وسجل التقدم</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">كل امتحان بتحله بيتسجل هنا عشان تتابع مستواك وترجع لأخطائك في أي وقت.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
+            <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-calm-700 rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-500 block mb-1">الامتحانات المحلولة</span>
+              <span class="text-3xl font-display font-black text-calm-700 dark:text-teal-300">${count}</span>
+            </div>
+            <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-sage-600 rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-500 block mb-1">متوسط درجاتك</span>
+              <span class="text-3xl font-display font-black text-sage-700 dark:text-emerald-300">${avg}%</span>
+            </div>
+            <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-amber-600 rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-500 block mb-1">أعلى نتيجة</span>
+              <span class="text-3xl font-display font-black text-amber-700 dark:text-amber-300">${best}%</span>
+            </div>
+          </div>
+
+          ${count ? `
+            <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-2xl overflow-x-auto">
+              <table class="w-full text-right text-sm">
+                <thead class="bg-paper dark:bg-night-soft text-xs text-slate-500 border-b border-slate-200 dark:border-night-border">
+                  <tr>
+                    <th class="py-3.5 px-4">الامتحان</th>
+                    <th class="py-3.5 px-4">المادة</th>
+                    <th class="py-3.5 px-4">الدرجة</th>
+                    <th class="py-3.5 px-4">التقدير</th>
+                    <th class="py-3.5 px-4">التاريخ</th>
+                    <th class="py-3.5 px-4">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="bg-surface dark:bg-night-card border border-dashed border-slate-300 dark:border-night-border rounded-3xl p-10 text-center">
+              <p class="font-bold text-slate-800 dark:text-slate-200 mb-2">لسه محلّتش أي امتحان على المنصة</p>
+              <p class="text-xs text-slate-500 mb-5">ابدأ بأول امتحان وهتلاقي نتيجتك وتقديرك ظاهرين هنا فوراً.</p>
+              <button id="go-exams-btn" type="button" class="px-5 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white text-sm font-bold">اذهب للمواد والامتحانات</button>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function bindGradesEvents() {
+      const goBtn = document.getElementById('go-exams-btn');
+      if (goBtn) goBtn.addEventListener('click', () => switchTab('exams'));
+      document.querySelectorAll('.review-past-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const results = getUserResults(state.user.phone);
+          const found = results.find(r => r.id === btn.dataset.reviewRes);
+          if (!found) return;
+          const exam = EXAMS.find(e => e.id === found.examId);
+          if (!exam) return;
+          state.activeTab = 'exams';
+          state.selectedExamSubjectId = exam.subjectId;
+          state.activeExam = exam;
+          state.examSubmittedResult = found;
+          state.reviewMode = true;
+          state.reviewOnlyWrong = false;
+          renderShell();
+        });
+      });
+    }
+
+    /* ============================================================
+       13. خانة الكتب الدراسية
+       ============================================================ */
+    function renderBooksTab() {
+      const cards = SUBJECTS.map(sub => `
+        <article class="bg-surface dark:bg-night-card border border-slate-200/90 dark:border-night-border border-t-4 ${sub.border} rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-3 ${sub.badge}">${sub.name}</span>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1 leading-snug">${sub.bookTitle}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">متاح للقراءة أونلاين والتحميل بحرية</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-read-book="${sub.id}" type="button" class="read-book-btn flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-night-border text-xs font-bold hover:bg-slate-100 dark:hover:bg-night-soft transition">قراءة أونلاين</button>
+            <button data-dl-book="${sub.id}" type="button" class="dl-book-btn flex-1 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold transition">تحميل الكتاب</button>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section class="fade-in">
+          <div class="mb-6">
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">مكتبة الكتب الدراسية</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">جميع كتب المواد الـ 8 متاحة للعرض والتحميل المباشر.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${cards}</div>
+        </section>
+      `;
+    }
+
+    function bindBooksEvents() {
+      document.querySelectorAll('.read-book-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = getSubject(btn.dataset.readBook);
+          if (sub.driveBookUrl) {
+            window.open(sub.driveBookUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            openModal(
+              sub.bookTitle,
+              `<p class="mb-3">هذا المكان جاهز لربط ملف الـ PDF الخاص بمادة <strong>${sub.name}</strong> من Google Drive.</p>
+               <p class="text-xs text-slate-500">لإضافة رابط الكتاب الحقيقي: افتح ملف <code>index.html</code> وابحث عن <code>driveBookUrl</code> أمام مادة <strong>${sub.name}</strong> والصق رابط Google Drive.</p>`,
+              `<button id="modal-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-calm-700 text-white text-xs font-bold">فهمت</button>`
+            );
+            document.getElementById('modal-ok-btn').addEventListener('click', closeModal);
+          }
+        });
+      });
+
+      document.querySelectorAll('.dl-book-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = getSubject(btn.dataset.dlBook);
+          if (sub.driveBookUrl) {
+            window.open(sub.driveBookUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            downloadTextFile(
+              `${sub.id}-book-info.txt`,
+              `منصة أنجزني\n${sub.bookTitle}\nالمادة: ${sub.name}\n\nملحوظة لصاحب المنصة: أضف رابط Google Drive المباشر في خانة driveBookUrl ليتم تحميل ملف الـ PDF الأصلي مباشرة.`
+            );
+            showToast(`تم تنزيل ملف تعريفي لكتاب ${sub.name}`, 'success');
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       14. خانة المطور (Eng: أحمد أبو الفضل + واتساب + عروض الباقات)
+       ============================================================ */
+    function renderDeveloperTab() {
+      const waUrl = `https://wa.me/${DEVELOPER_INFO.whatsappIntl}?text=${encodeURIComponent('السلام عليكم، جاي من منصة أنجزني وبسأل عن الباقات المخفضة')}`;
+      return `
+        <section class="max-w-2xl mx-auto fade-in">
+          <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl overflow-hidden shadow-md">
+            <div class="hero-calm px-6 py-7 text-center text-white">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">مطورو المنصة</span>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 my-2">
+                ${DEVELOPER_INFO.names.map(n => `<span class="px-4 py-1.5 rounded-2xl bg-white/15 border border-white/25 font-display font-black text-lg sm:text-xl text-white">${n}</span>`).join('')}
+              </div>
+              <p class="text-xs sm:text-sm text-teal-100 mt-2">${DEVELOPER_INFO.subtitle}</p>
+            </div>
+
+            <div class="p-6 sm:p-8 text-center">
+              <div class="inline-flex flex-col sm:flex-row items-center gap-3 px-5 py-3.5 rounded-2xl bg-sage-50 dark:bg-night-soft border border-sage-100 dark:border-night-border mb-5">
+                <span class="text-xs font-bold text-sage-700 dark:text-emerald-300">رقم الواتساب:</span>
+                <span dir="ltr" class="text-xl font-display font-black tracking-wider text-slate-900 dark:text-white">${DEVELOPER_INFO.whatsappDisplay}</span>
+              </div>
+
+              <p class="text-base sm:text-lg font-display font-extrabold text-slate-900 dark:text-white mb-5 leading-relaxed">
+                ${DEVELOPER_INFO.promoText}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5 mb-7">
+                <span class="px-4 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">اتصالات e&amp;</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">فودافون Vodafone</span>
+                <span class="px-4 py-1.5 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300">وي WE</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-sm transition inline-flex items-center justify-center gap-2">
+                  <span>تواصل الآن عبر واتساب</span>
+                </a>
+                <button id="copy-dev-wa-btn" type="button" class="py-3.5 px-5 rounded-2xl border border-slate-300 dark:border-night-border text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-night-soft font-display font-bold text-sm transition">
+                  نسخ الرقم
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function bindDeveloperEvents() {
+      const copyBtn = document.getElementById('copy-dev-wa-btn');
+      if (copyBtn) copyBtn.addEventListener('click', () => copyTextSafe(DEVELOPER_INFO.whatsappDisplay));
+    }
+
+    /* ============================================================
+       15. تشغيل الأحداث الأولية (Init)
+       ============================================================ */
+    document.getElementById('salawat-close-btn').addEventListener('click', () => {
+      closeSalawatPopup();
+      showToast('عليه أفضل الصلاة والسلام ﷺ', 'success');
+    });
+    document.getElementById('salawat-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'salawat-overlay') closeSalawatPopup();
+    });
+    document.getElementById('dua-close-btn').addEventListener('click', closeDuaModal);
+    document.getElementById('dua-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'dua-overlay') closeDuaModal();
+    });
+
+    document.getElementById('menu-open-btn').addEventListener('click', openDrawer);
+    document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'drawer-overlay') closeDrawer();
+    });
+
+    document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('auth-salawat-btn').addEventListener('click', openSalawatPopup);
+    document.getElementById('footer-salawat-btn').addEventListener('click', openSalawatPopup);
+    document.getElementById('footer-dev-btn').addEventListener('click', () => switchTab('developer'));
+
+    document.getElementById('mode-register-btn').addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('mode-login-btn').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
+    document.getElementById('demo-login-btn').addEventListener('click', loginDemo);
+    document.getElementById('auth-theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('app-theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('logout-btn').addEventListener('click', logoutUser);
+    document.getElementById('drawer-logout-btn').addEventListener('click', logoutUser);
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    applyTheme();
+    setAuthMode(state.authMode);
+    renderLogoSlots();
+    renderShell();
+    openSalawatPopup();
+  </script>
+</body>
+</html>
