@@ -350,7 +350,7 @@
     <!-- Footer -->
     <footer class="border-t border-slate-200/80 dark:border-night-border py-5 px-4 bg-surface/70 dark:bg-night-card/60">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-        <span>منصة أنجزني التعليمية • تطوير: <strong class="text-slate-700 dark:text-slate-200">Eng: أحمد أبو الفضل</strong></span>
+        <span>منصة أنجزني التعليمية • تطوير: <strong class="text-slate-700 dark:text-slate-200">Eng: أحمد أبو الفضل &amp; إبراهيم أبو الفضل</strong></span>
         <div class="flex items-center gap-4">
           <button id="footer-salawat-btn" type="button" class="text-sage-700 dark:text-emerald-400 font-bold hover:underline">صلِّ على النبي ﷺ</button>
           <button id="footer-dev-btn" type="button" class="text-calm-700 dark:text-teal-400 font-bold hover:underline">المطور</button>
@@ -364,15 +364,18 @@
        1. إعدادات المطور والشعار والأدعية والرسائل التحفيزية
        ============================================================ */
     const DEVELOPER_INFO = {
-      name: 'Eng: أحمد أبو الفضل',
+      names: ['Eng: أحمد أبو الفضل', 'إبراهيم أبو الفضل'],
       whatsappDisplay: '01098860178',
       whatsappIntl: '201098860178',
       promoText: 'لو حابب تعمل باقة اتصالات أو فودافون أو وي بسعر رخيص',
-      subtitle: 'للتواصل المباشر مع مطور منصة أنجزني أو لحجز الباقات المخفضة'
+      subtitle: 'للتواصل المباشر مع مطوري منصة أنجزني أو لحجز الباقات المخفضة'
     };
 
-    /* يمكنك وضع رابط صورة شعار ثابت هنا (مثلاً 'logo.png' بعد رفعها على GitHub) */
-    const DEFAULT_LOGO_URL = '';
+    /* شعار منصة أنجزني المرفوع على GitHub (يدعم امتداد .jpeg و .jpg تلقائياً) */
+    const LOGO_CANDIDATES = [
+      encodeURI('WhatsApp Image 2026-11-30 at 4.35.14 PM.jpeg'),
+      encodeURI('WhatsApp Image 2026-11-30 at 4.35.14 PM.jpg')
+    ];
 
     const DUA_START_STUDY = 'اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين. اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.';
     const DUA_END_STUDY = 'اللهم إني أستودعك ما قرأت وما حفظت وما تعلمت، فردّه عند حاجتي إليه، إنك على كل شيء قدير، وحسبنا الله ونعم الوكيل.';
@@ -577,10 +580,13 @@
       user: SafeStorage.get('angezny_phone_user', null),
       activeTab: 'exams',
       theme: SafeStorage.get('angezny_theme', 'light'),
-      customLogo: SafeStorage.get('angezny_logo_data', DEFAULT_LOGO_URL),
+      logoIndex: 0,
       // Exams drill-down: null -> subjects list, subjectId -> chapters page
       selectedExamSubjectId: null,
       activeExam: null,
+      examMode: 'instant', // 'instant' | 'official'
+      timerSecondsLeft: 50 * 60,
+      timerIntervalId: null,
       examStep: 0,
       examAnswers: {},
       toastedQuestions: {},
@@ -604,6 +610,42 @@
     /* ============================================================
        7. دوال مساعدة (UI, Logo, Dua, Copy, Toasts)
        ============================================================ */
+    function stopExamTimer() {
+      if (state.timerIntervalId) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function formatTimer(totalSec) {
+      const safe = Math.max(0, totalSec);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startOfficialTimer() {
+      stopExamTimer();
+      state.timerSecondsLeft = 50 * 60;
+      state.timerIntervalId = setInterval(() => {
+        state.timerSecondsLeft -= 1;
+        const badge = document.getElementById('official-timer-badge');
+        if (badge) {
+          badge.textContent = `⏱ ${formatTimer(state.timerSecondsLeft)}`;
+          if (state.timerSecondsLeft <= 300) {
+            badge.className = 'px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800 font-display font-black text-sm whitespace-nowrap';
+          } else if (state.timerSecondsLeft <= 600) {
+            badge.className = 'px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-800 font-display font-black text-sm whitespace-nowrap';
+          }
+        }
+        if (state.timerSecondsLeft <= 0) {
+          stopExamTimer();
+          showToast('انتهى وقت الامتحان الرسمي (50 دقيقة) — تم تسليم إجاباتك تلقائياً!', 'error');
+          finalizeCurrentExam();
+        }
+      }, 1000);
+    }
+
     function getSubject(id) {
       return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
     }
@@ -679,11 +721,21 @@
 
     function renderLogoSlots() {
       document.querySelectorAll('.logo-slot').forEach(slot => {
-        if (DEFAULT_LOGO_URL) {
-          slot.innerHTML = `<img src="${DEFAULT_LOGO_URL}" alt="شعار منصة أنجزني" class="w-full h-full object-cover" />`;
-        } else {
-          slot.textContent = 'أ';
-        }
+        slot.textContent = '';
+        const img = document.createElement('img');
+        let attempt = 0;
+        img.alt = 'شعار منصة أنجزني';
+        img.className = 'w-full h-full object-cover';
+        img.addEventListener('error', () => {
+          attempt += 1;
+          if (attempt < LOGO_CANDIDATES.length) {
+            img.src = LOGO_CANDIDATES[attempt];
+          } else {
+            slot.textContent = 'أ';
+          }
+        });
+        img.src = LOGO_CANDIDATES[0];
+        slot.appendChild(img);
       });
     }
 
@@ -823,6 +875,7 @@
     }
 
     function logoutUser() {
+      stopExamTimer();
       state.user = null;
       state.activeExam = null;
       state.selectedExamSubjectId = null;
@@ -840,6 +893,7 @@
        9. الهيكل الرئيسي والتنقل عبر القائمة الجانبية (3 شرط)
        ============================================================ */
     function switchTab(tabName) {
+      stopExamTimer();
       state.activeTab = tabName;
       state.activeExam = null;
       state.examSubmittedResult = null;
@@ -978,13 +1032,16 @@
       const chapters = EXAMS.filter(e => e.subjectId === sub.id);
 
       const cards = chapters.map(ex => `
-        <article class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-calm-700 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <article class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-r-4 border-r-calm-700 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div>
             <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold mb-2 ${sub.badge}">${ex.chapter}</span>
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">${ex.title}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">${ex.questions.length} أسئلة • إشعار فوري عند كل إجابة صح + مراجعة الأخطاء</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${ex.questions.length} أسئلة • اختر نظام الامتحان المناسب لك (فوري أو محاكاة رسمي 50 دقيقة)</p>
           </div>
-          <button data-start-exam="${ex.id}" type="button" class="start-exam-btn px-5 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-sm whitespace-nowrap transition">ابدأ امتحان ${ex.chapter}</button>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <button data-start-exam="${ex.id}" data-mode="instant" type="button" class="start-exam-btn px-4 py-2.5 rounded-xl bg-calm-700 hover:bg-calm-800 text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap transition">اختبار فوري</button>
+            <button data-start-exam="${ex.id}" data-mode="official" type="button" class="start-exam-btn px-4 py-2.5 rounded-xl border-2 border-sage-600 text-sage-700 dark:text-emerald-300 hover:bg-sage-50 dark:hover:bg-night-soft font-display font-bold text-xs sm:text-sm whitespace-nowrap transition">محاكاة الامتحان الرسمي (50 دقيقة ⏱)</button>
+          </div>
         </article>
       `).join('');
 
@@ -1011,13 +1068,20 @@
         btn.addEventListener('click', () => {
           const exam = EXAMS.find(e => e.id === btn.dataset.startExam);
           if (!exam) return;
+          const mode = btn.dataset.mode || 'instant';
+          stopExamTimer();
           state.activeExam = exam;
+          state.examMode = mode;
           state.examStep = 0;
           state.examAnswers = {};
           state.toastedQuestions = {};
           state.examSubmittedResult = null;
           state.reviewMode = false;
           state.reviewOnlyWrong = false;
+          if (mode === 'official') {
+            startOfficialTimer();
+            showToast('بدأ عداد الامتحان الرسمي (50 دقيقة) — بالتوفيق!', 'info');
+          }
           renderShell();
         });
       });
@@ -1054,9 +1118,16 @@
               </div>
               <p class="font-bold text-slate-900 dark:text-white mb-3">${q.q}</p>
               <div class="space-y-2 mb-3">${optsHtml}</div>
-              <div class="text-xs bg-calm-50 dark:bg-night-soft text-calm-900 dark:text-teal-200 border border-calm-100 dark:border-night-border rounded-xl px-3.5 py-2.5">
-                <strong>توضيح:</strong> ${q.explain}
-              </div>
+              ${!isCorrect ? `
+                <div class="text-xs sm:text-sm bg-amber-50 dark:bg-amber-950/35 text-amber-950 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-xl px-4 py-3 leading-relaxed">
+                  <strong class="block mb-0.5 text-amber-900 dark:text-amber-300">تفسير بسيط للسؤال:</strong>
+                  ${q.explain}
+                </div>
+              ` : `
+                <div class="text-xs bg-emerald-50/70 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200 border border-emerald-200/70 dark:border-emerald-900/60 rounded-xl px-3.5 py-2">
+                  <strong>ممتاز:</strong> ${q.explain}
+                </div>
+              `}
             </div>
           `;
         }).filter(Boolean);
@@ -1130,12 +1201,16 @@
 
       return `
         <section class="max-w-2xl mx-auto bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border border-t-4 ${sub.border} rounded-3xl p-6 shadow-md fade-in">
-          <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold mb-1 ${sub.badge}">${sub.name} • ${exam.chapter}</span>
+              <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold mb-1 mr-1 ${state.examMode === 'official' ? 'bg-sage-100 text-sage-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-calm-100 text-calm-800 dark:bg-teal-950/60 dark:text-teal-300'}">${state.examMode === 'official' ? 'محاكاة رسمي (50 دقيقة)' : 'اختبار فوري'}</span>
               <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">${exam.title}</h2>
             </div>
-            <button id="exit-exam-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft">خروج</button>
+            <div class="flex items-center gap-2">
+              ${state.examMode === 'official' ? `<span id="official-timer-badge" dir="ltr" class="px-3 py-1.5 rounded-xl bg-calm-50 dark:bg-night-soft text-calm-800 dark:text-teal-200 border border-calm-100 dark:border-night-border font-display font-black text-sm whitespace-nowrap">⏱ ${formatTimer(state.timerSecondsLeft)}</span>` : ''}
+              <button id="exit-exam-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-night-soft">خروج</button>
+            </div>
           </div>
 
           <div class="mb-5">
@@ -1162,10 +1237,40 @@
       `;
     }
 
+    function finalizeCurrentExam() {
+      if (!state.activeExam || state.examSubmittedResult) return;
+      stopExamTimer();
+      const exam = state.activeExam;
+      let score = 0;
+      exam.questions.forEach((q, idx) => {
+        if (state.examAnswers[idx] === q.correct) score += 1;
+      });
+      const total = exam.questions.length;
+      const pct = Math.round((score / total) * 100);
+      const resultObj = {
+        id: 'res-' + Date.now(),
+        examId: exam.id,
+        examTitle: exam.title,
+        subjectId: exam.subjectId,
+        modeLabel: state.examMode === 'official' ? 'محاكاة رسمي 50 د' : 'اختبار فوري',
+        score,
+        total,
+        pct,
+        answers: { ...state.examAnswers },
+        date: new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+      saveUserResult(state.user.phone, resultObj);
+      state.examSubmittedResult = resultObj;
+      state.reviewMode = false;
+      updateBannerStats();
+      renderActiveTab();
+    }
+
     function bindExamRunnerEvents() {
       const exitBtn = document.getElementById('exit-exam-btn');
       if (exitBtn) {
         exitBtn.addEventListener('click', () => {
+          stopExamTimer();
           state.activeExam = null;
           state.examSubmittedResult = null;
           state.reviewMode = false;
@@ -1178,7 +1283,7 @@
           const picked = Number(btn.dataset.opt);
           const q = state.activeExam.questions[state.examStep];
           state.examAnswers[state.examStep] = picked;
-          if (picked === q.correct && !state.toastedQuestions[state.examStep]) {
+          if (state.examMode === 'instant' && picked === q.correct && !state.toastedQuestions[state.examStep]) {
             state.toastedQuestions[state.examStep] = true;
             showNextCorrectToast();
           }
@@ -1208,31 +1313,7 @@
 
       const submitBtn = document.getElementById('submit-exam-btn');
       if (submitBtn) {
-        submitBtn.addEventListener('click', () => {
-          const exam = state.activeExam;
-          let score = 0;
-          exam.questions.forEach((q, idx) => {
-            if (state.examAnswers[idx] === q.correct) score += 1;
-          });
-          const total = exam.questions.length;
-          const pct = Math.round((score / total) * 100);
-          const resultObj = {
-            id: 'res-' + Date.now(),
-            examId: exam.id,
-            examTitle: exam.title,
-            subjectId: exam.subjectId,
-            score,
-            total,
-            pct,
-            answers: { ...state.examAnswers },
-            date: new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
-          };
-          saveUserResult(state.user.phone, resultObj);
-          state.examSubmittedResult = resultObj;
-          state.reviewMode = false;
-          updateBannerStats();
-          renderActiveTab();
-        });
+        submitBtn.addEventListener('click', finalizeCurrentExam);
       }
 
       const openReviewBtn = document.getElementById('open-review-btn');
@@ -1247,11 +1328,13 @@
       const retryBtn = document.getElementById('retry-exam-btn');
       if (retryBtn) {
         retryBtn.addEventListener('click', () => {
+          stopExamTimer();
           state.examStep = 0;
           state.examAnswers = {};
           state.toastedQuestions = {};
           state.examSubmittedResult = null;
           state.reviewMode = false;
+          if (state.examMode === 'official') startOfficialTimer();
           renderActiveTab();
         });
       }
@@ -1595,9 +1678,11 @@
         <section class="max-w-2xl mx-auto fade-in">
           <div class="bg-surface dark:bg-night-card border border-slate-200 dark:border-night-border rounded-3xl overflow-hidden shadow-md">
             <div class="hero-calm px-6 py-7 text-center text-white">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">مطور المنصة</span>
-              <h2 class="text-2xl sm:text-3xl font-black mb-1">${DEVELOPER_INFO.name}</h2>
-              <p class="text-xs sm:text-sm text-teal-100">${DEVELOPER_INFO.subtitle}</p>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">مطورو المنصة</span>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 my-2">
+                ${DEVELOPER_INFO.names.map(n => `<span class="px-4 py-1.5 rounded-2xl bg-white/15 border border-white/25 font-display font-black text-lg sm:text-xl text-white">${n}</span>`).join('')}
+              </div>
+              <p class="text-xs sm:text-sm text-teal-100 mt-2">${DEVELOPER_INFO.subtitle}</p>
             </div>
 
             <div class="p-6 sm:p-8 text-center">
