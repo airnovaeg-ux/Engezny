@@ -16,7 +16,34 @@ window.ANGEZNY_SUMMARIES = {
     { id: 'sum-sa-1', title: 'ملخص الفصل الأول: الذكاء الاصطناعي والمجتمع', isFinal: false, fileUrl: '', points: ['يركز على أثر الخوارزميات والأتمتة على سوق العمل والخصوصية الرقمية.', 'التحيز الخوارزمي يحدث عند تدريب الأنظمة على بيانات غير متوازنة أو منحازة.', 'الفجوة الرقمية تعكس التفاوت في الوصول إلى التكنولوجيا والمهارات الحديثة بين فئات المجتمع.'] }
   ],
   'euro-lang': [
-    { id: 'sum-el-1', title: 'ملخص أهم المصطلحات الأكاديمية', isFinal: false, fileUrl: '', points: ['Sociology = علم الاجتماع • Psychology = علم النفس • Philosophy = الفلسفة.', 'Society = المجتمع • Culture = الثقافة • Research = البحث العلمي.', 'Statistics = الإحصاء • Artificial Intelligence = الذكاء الاصطناعي.'] }
+    {
+      id: 'sum-el-unit1',
+      title: 'لغة أوروبية — ملخص الوحدة الأولى: Social / Professional Life (EUR110)',
+      isFinal: false,
+      fileUrl: './euro-unit1.pdf',
+      points: [
+        'متلازمات الأفعال (Collocations): play (a sport / musical instrument / games) • spend (time with family / money) • eat (out / good food) • have (time off / a barbecue / a party) • go (shopping / on holiday / for a walk / out).',
+        'أسرار السعادة السبعة (The 7 Secrets): 1. Prioritize Rest (7 ساعات نوم على الأقل) • 2. Move in Nature (المشي ينشط العقل) • 3. Cultivate Curiosity (الفضول يؤدي للرضا) • 4. Give Generously (العمل التطوعي بدون أجر) • 5. Connect Deeply (شبكة العلاقات تطيل العمر) • 6. Practice Mindfulness (استمتع باللحظة) • 7. Share Your Smile (الابتسامة تذكر بأوقات سعيدة).',
+        'أهم كلمات القراءة: Habit (عادة) • Unexpected (غير متوقع) • Voluntary (تطوعي بدون أجر) • Curious (فضولي/شغوف بالتعلم) • Satisfaction (رضا وسرور) • Opportunity (فرصة).',
+        'تكوين السؤال (Yes/No & Wh-): مع do/does/did نستخدم الفعل في المصدر (Base Verb). مع Verb to Be (am/is/are/was/were) أو الأفعال الناقصة (can/will/must) أو الأزمنة التامة (have/has) نعكس الفاعل والفعل ولا نستخدم do/does/did أبداً.',
+        'سؤال الفاعل (Subject Question): عند السؤال عن الفاعل بـ Who أو What لا نستخدم do/does/did (مثال: Who exercises every day?).',
+        'الماضي البسيط (Past Simple): للأحداث المنتهية في الماضي (yesterday / last / ago / in 2020). المنتظم نضيف ed (أو d / ied / مضاعفة الساكن في CVC)، وفي النفي والسؤال نستخدم didn’t / did + الفعل في المصدر.',
+        'الروابط والمحادثة: so للنتيجة (Cause → Result) و but للتناقض (Contrast) • تعبيرات مهمة: borrow money (يستلف) مقابل lend money (يُقرض) • invite someone to.'
+      ]
+    },
+    {
+      id: 'sum-el-unit2',
+      title: 'لغة أوروبية — ملخص الوحدة الثانية: Work-Life Balance (التوازن بين العمل والحياة)',
+      isFinal: false,
+      fileUrl: './euro-unit2.pdf',
+      points: [
+        'المضارع المستمر (Present Continuous): يتكون من (am/is/are + verb-ing) ويُستخدم لحدث يقع الآن (right now / at the moment / Look!) أو وضع مؤقت (this week / this month)، بخلاف المضارع البسيط للوضع الدائم.',
+        'قواعد إضافة (-ing): الأفعال القصيرة (حرف ساكن قبله متحرك) نضاعف الحرف الأخير (run → running، sit → sitting، swim → swimming، stop → stopping). المنتهي بـ (ie) يتحول إلى (y + ing) مثل (die → dying، lie → lying، tie → tying).',
+        'أهم الوظائف: Fashion Designer (مصمم أزياء) • Personal Trainer (مدرب بدني) • Rescue Worker (عامل إنقاذ) • Pilot (طيار) • Retail (البيع المباشر للجمهور) • IT Consultant (مستشار تكنولوجيا المعلومات) • Sales Rep (مندوب مبيعات).',
+        'قصة القراءة (The Mountain Rescuers): الفريق بقيادة Martin Schmidt (طيار) و Klaus Hartmann (مسعف). أكبر المخاطر: الطقس السيئ (bad weather) والانهيار الجليدي (avalanche = جدار ثلجي مفاجئ). المشكلة: المتسلقون يخرجون بدون استعداد ويصابون بالذعر (panic). المكافأة: إنقاذ الأرواح بحد ذاته ونادراً ما يقول الناجون شكراً.',
+        'تعبيرات الخطر والعمل: Emergency (طوارئ) • be in serious danger (في خطر شديد) • Skier (متزلج) • أفعال العمل: deal with (يتعامل مع) • manage/organize (يدير/ينظم) • prepare (يجهز) • report to (يقدم تقريراً إلى) • get a good salary • لاحظ: involves + verb-ing (مثال: involves attending meetings).'
+      ]
+    }
   ],
   'social-stats': [
     { id: 'sum-ss-1', title: 'ملخص الفصل الأول: مقاييس النزعة المركزية', isFinal: false, fileUrl: '', points: ['المتوسط الحسابي: مجموع القيم مقسوماً على عددها.', 'الوسيط: القيمة التي تتوسط البيانات بعد ترتيبها تصاعدياً أو تنازلياً.', 'المنوال: القيمة الأكثر تكراراً في مجموعة البيانات.'] }

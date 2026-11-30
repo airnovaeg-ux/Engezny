@@ -92,13 +92,43 @@ window.ANGEZNY_EXAMS = [
         ]
       },
       {
-        id: 'exam-euro-lang-ch1',
+        id: 'exam-euro-lang-unit1',
         subjectId: 'euro-lang',
-        chapter: 'الفصل الأول',
-        title: 'الفصل الأول: مصطلحات العلوم الإنسانية',
+        chapter: 'الوحدة الأولى',
+        title: 'لغة أوروبية — الوحدة الأولى: Social / Professional Life (شامل)',
         questions: [
-          { q: 'معنى مصطلح "Sociology" باللغة العربية هو:', options: ['علم الاجتماع', 'علم الفلك', 'علم الجيولوجيا', 'علم الحساب'], correct: 0, explain: 'Sociology تعني علم الاجتماع.' },
-          { q: 'معنى مصطلح "Society" هو:', options: ['المجتمع', 'المكتبة', 'المعمل', 'الامتحان'], correct: 0, explain: 'Society تعني المجتمع، وتُستخدم كثيراً في نصوص العلوم الإنسانية.' }
+          { q: 'Which verb collocates correctly with "a musical instrument"?', options: ['play', 'do', 'spend', 'eat'], correct: 0, explain: 'الفعل play يأتي مع الرياضة والآلات الموسيقية والألعاب (play a musical instrument).' },
+          { q: 'We usually ______ a barbecue at the weekend.', options: ['have', 'go', 'play', 'lend'], correct: 0, explain: 'المتلازمة الصحيحة هي have a barbecue (يقيم حفل شواء).' },
+          { q: 'What does "Voluntary work" mean?', options: ['Work done by choice without pay', 'Work forced by a manager for high pay', 'An unexpected gift from a friend', 'Sleeping at least 7 hours'], correct: 0, explain: 'Voluntary تعني تطوعي، أي عمل يتم باختيارك وبدون أجر.' },
+          { q: 'A "Habit" is:', options: ['A usual way of behaving done regularly', 'A sudden wall of snow', 'A chance to do something once', 'A feeling of danger'], correct: 0, explain: 'Habit تعني عادة أو طريقة معتادة في التصرف بانتظام.' },
+          { q: 'Which sentence asks a correct Subject Question (سؤال عن الفاعل)?', options: ['Who exercises every day?', 'Who does exercise every day?', 'Who did exercises every day?', 'Who do exercise every day?'], correct: 0, explain: 'في سؤال الفاعل بـ Who أو What لا نستخدم do/does/did ويبقى ترتيب الجملة كما هو.' },
+          { q: 'Why ______ he left the office early?', options: ['has', 'does', 'did', 'do'], correct: 0, explain: 'مع الفعل المساعد has في الأزمنة التامة نستخدم has مباشرة ولا نستخدم does/did.' },
+          { q: 'She ______ go to school yesterday because she was tired.', options: ["didn't", "didn't went", "doesn't", "wasn't"], correct: 0, explain: 'في نفي الماضي البسيط نستخدم didn’t وبعدها الفعل في المصدر (go) بدون إضافات.' },
+          { q: 'Choose the correct past form of "study":', options: ['studied', 'studyed', 'studdied', 'studying'], correct: 0, explain: 'إذا انتهى الفعل بحرف ساكن + y نحذف y ونضيف ied (study → studied).' },
+          { q: 'It was raining, ______ we stayed at home.', options: ['so', 'but', 'which', 'because of'], correct: 0, explain: 'نستخدم so لربط السبب بالنتيجة (لذلك)، بينما but للتناقض.' },
+          { q: 'She studied hard, ______ she didn’t pass the exam.', options: ['but', 'so', 'and', 'then'], correct: 0, explain: 'نستخدم but (لكن) للربط بين فكرتين متناقضتين.' },
+          { q: 'What does "Borrow money" mean?', options: ['To take money with the intention of returning it later', 'To give money permanently as a gift', 'To spend money on clothes', 'To earn a high salary'], correct: 0, explain: 'Borrow تعني يستلف مؤقتاً ليردها لاحقاً، بينما lend تعني يُقرض.' },
+          { q: 'Which question word is used for a choice between specific options?', options: ['Which', 'What', 'When', 'How often'], correct: 0, explain: 'نستخدم Which للاختيار بين خيارات محددة، أما What فللسؤال العام.' }
+        ]
+      },
+      {
+        id: 'exam-euro-lang-unit2',
+        subjectId: 'euro-lang',
+        chapter: 'الوحدة الثانية',
+        title: 'لغة أوروبية — الوحدة الثانية: Work-Life Balance (شامل)',
+        questions: [
+          { q: 'Look! The children ______ in the garden right now.', options: ['are playing', 'play', 'played', 'playing'], correct: 0, explain: 'مع كلمة Look أو حدث يقع الآن نستخدم المضارع المستمر (am/is/are + verb-ing).' },
+          { q: 'I ______ in Cairo this week because of a temporary project.', options: ['am working', 'work', 'worked', 'works'], correct: 0, explain: 'نستخدم المضارع المستمر للتعبير عن وضع مؤقت (temporary) مثل this week.' },
+          { q: 'Choose the correct -ing form of the verb "tie":', options: ['tying', 'tieing', 'tyeing', 'tiing'], correct: 0, explain: 'الأفعال المنتهية بـ (ie) مثل die/lie/tie تتحول إلى (y) قبل إضافة ing.' },
+          { q: 'Choose the correct -ing form of the verb "swim":', options: ['swimming', 'swiming', 'swimmng', 'swimeing'], correct: 0, explain: 'في الأفعال القصيرة المنتهية بساكن قبله متحرك (CVC) نضاعف الحرف الأخير (swim → swimming).' },
+          { q: 'Who is a "Personal Trainer"?', options: ['A person who helps clients improve their physical fitness safely', 'A person who designs clothes and accessories', 'A person who flies a commercial aircraft', 'A specialist who gives advice on computer systems'], correct: 0, explain: 'Personal Trainer هو المدرب البدني الشخصي لتحسين اللياقة بأمان.' },
+          { q: 'What does "Retail" mean?', options: ['Selling goods directly to the public', 'Flying in bad weather', 'Attending business meetings', 'Rescuing climbers in trouble'], correct: 0, explain: 'Retail تعني قطاع التجزئة أو البيع المباشر للجمهور.' },
+          { q: 'In "The Mountain Rescuers", what does Hartmann say is the best thing about the job?', options: ['Saving lives is its own reward', 'Getting long holidays', 'Receiving big tips from climbers', 'Working in a warm office'], correct: 0, explain: 'قال هارتمان إن إنقاذ الأرواح هو مكافأة بحد ذاته (Saving lives is its own reward).' },
+          { q: 'Why do the mountain rescuers sometimes get angry with climbers?', options: ['Because climbers risk their lives by venturing unprepared', 'Because climbers don’t pay them', 'Because climbers fly helicopters', 'Because climbers stay calm in emergencies'], correct: 0, explain: 'يغضب المنقذون لأن المتسلقين يخاطرون بحياتهم بالخروج بدون استعداد.' },
+          { q: 'According to Schmidt, what do rescued people hardly ever do?', options: ['Say thank you', 'Panic on the mountain', 'Call emergency services', 'Ski down the mountain'], correct: 0, explain: 'ذكر شميت أن الأشخاص الذين يتم إنقاذهم نادراً ما يقولون شكراً (hardly ever say thank you).' },
+          { q: 'What is an "Avalanche"?', options: ['A sudden wall of snow', 'A dangerous computer virus', 'A routine business meeting', 'A type of musical instrument'], correct: 0, explain: 'Avalanche تعني انهيار جليدي (جدار مفاجئ من الثلج).' },
+          { q: 'Teachers often have to ______ problems in class.', options: ['deal with', 'report to', 'fly', 'tie'], correct: 0, explain: 'الفعل المركب deal with يعني يتعامل مع (مشاكل أو عملاء).' },
+          { q: 'A typical day for me involves ______ meetings.', options: ['attending', 'attend', 'attended', 'to attending'], correct: 0, explain: 'الفعل involves يأتي بعده الفعل مضافاً له (ing) مثل attending.' }
         ]
       }
     ];
