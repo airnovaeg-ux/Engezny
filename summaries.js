@@ -21,6 +21,7 @@ window.ANGEZNY_SUMMARIES = {
       title: 'لغة أوروبية — ملخص الوحدة الأولى: Social / Professional Life (EUR110)',
       isFinal: false,
       fileUrl: './euro-unit1.pdf',
+      fileName: 'ملخص يونت 1.pdf (euro-unit1.pdf)',
       points: [
         'متلازمات الأفعال (Collocations): play (a sport / musical instrument / games) • spend (time with family / money) • eat (out / good food) • have (time off / a barbecue / a party) • go (shopping / on holiday / for a walk / out).',
         'أسرار السعادة السبعة (The 7 Secrets): 1. Prioritize Rest (7 ساعات نوم على الأقل) • 2. Move in Nature (المشي ينشط العقل) • 3. Cultivate Curiosity (الفضول يؤدي للرضا) • 4. Give Generously (العمل التطوعي بدون أجر) • 5. Connect Deeply (شبكة العلاقات تطيل العمر) • 6. Practice Mindfulness (استمتع باللحظة) • 7. Share Your Smile (الابتسامة تذكر بأوقات سعيدة).',
@@ -36,6 +37,7 @@ window.ANGEZNY_SUMMARIES = {
       title: 'لغة أوروبية — ملخص الوحدة الثانية: Work-Life Balance (التوازن بين العمل والحياة)',
       isFinal: false,
       fileUrl: './euro-unit2.pdf',
+      fileName: 'ملخص يونت 2.pdf (euro-unit2.pdf)',
       points: [
         'المضارع المستمر (Present Continuous): يتكون من (am/is/are + verb-ing) ويُستخدم لحدث يقع الآن (right now / at the moment / Look!) أو وضع مؤقت (this week / this month)، بخلاف المضارع البسيط للوضع الدائم.',
         'قواعد إضافة (-ing): الأفعال القصيرة (حرف ساكن قبله متحرك) نضاعف الحرف الأخير (run → running، sit → sitting، swim → swimming، stop → stopping). المنتهي بـ (ie) يتحول إلى (y + ing) مثل (die → dying، lie → lying، tie → tying).',
